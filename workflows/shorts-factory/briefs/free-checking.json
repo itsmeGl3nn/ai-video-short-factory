@@ -1,0 +1,211 @@
+{
+  "niche": "free-checking",
+  "title": "Why Free Checking Can Still Cost You at the ATM",
+  "angle": "One US cash withdrawal takes two bites out of Dex’s taco budget.",
+  "description": "Dex gets cash for tacos and spots two fees for one withdrawal.\nSee how the ATM owner and your bank can each take a bite.\nEducational, not financial advice\nMore on ATM fees from The Compound Channel — https://www.youtube.com/watch?v=0iRkYsYXAPo&t=298s",
+  "claims": [
+    {
+      "claim": "A US account advertised as free cannot carry a monthly service fee. ATM fees can still apply.",
+      "source": "https://www.consumerfinance.gov/ask-cfpb/i-opened-a-free-checking-account-but-there-are-fees-charged-on-my-account-can-my-bankcredit-union-do-that-en-961/",
+      "scenes": "03, 08",
+      "status": "VERIFIED"
+    },
+    {
+      "claim": "Both the ATM owner and the cardholder’s bank can charge for one out-of-network withdrawal. Bank terms determine whether its fee applies.",
+      "source": "https://www.consumerfinance.gov/ask-cfpb/can-my-bankcredit-union-charge-me-a-fee-to-use-another-bank-or-credit-unions-atm-en-1081/",
+      "scenes": "05–11",
+      "status": "VERIFIED"
+    },
+    {
+      "claim": "Checking which ATMs the bank lists for no-fee use can help avoid charges.",
+      "source": "https://www.consumerfinance.gov/ask-cfpb/how-do-i-avoid-atm-fees-en-981/",
+      "scenes": "12–13",
+      "status": "VERIFIED"
+    },
+    {
+      "claim": "The operator must disclose its fee amount on screen or on paper before commitment. The customer can choose whether to proceed. The skit abbreviates the notice.",
+      "source": "https://www.consumerfinance.gov/rules-policy/regulations/1005/16/",
+      "scenes": "07, 14",
+      "status": "VERIFIED"
+    }
+  ],
+  "styleIds": [
+    2,
+    4,
+    5
+  ],
+  "made_for_kids": false,
+  "synthetic": true,
+  "format": "skit",
+  "beats": [
+    {
+      "seconds": 3,
+      "speaker": "Dex",
+      "line": "Hey! There goes my taco money!",
+      "visual": "Two cartoon bites vanish from the taco in front of a startled Dex.",
+      "sfx": "crunch",
+      "label": "TACO MONEY!",
+      "action": "loss",
+      "characters": [
+        "Dex"
+      ]
+    },
+    {
+      "seconds": 3,
+      "speaker": "Dex",
+      "line": "How did free checking cost me money?",
+      "visual": "Dex holds up a checking offer. A fee slips out from behind it.",
+      "sfx": "paper",
+      "label": "FREE CHECKING?",
+      "action": "question",
+      "characters": [
+        "Dex"
+      ]
+    },
+    {
+      "seconds": 3,
+      "speaker": "Dex",
+      "line": "No monthly fee. I beat the bank.",
+      "visual": "Flashback to the apartment. Dex grins over his laptop.",
+      "sfx": "pop",
+      "label": "EARLIER",
+      "action": "smug",
+      "characters": [
+        "Dex"
+      ]
+    },
+    {
+      "seconds": 3,
+      "speaker": "Nina",
+      "line": "Cute. Where did you get cash?",
+      "visual": "Nina looks over her glasses. Dex freezes.",
+      "sfx": "click",
+      "label": "CASH FROM WHERE?",
+      "action": "interview",
+      "characters": [
+        "Nina",
+        "Dex"
+      ]
+    },
+    {
+      "seconds": 3,
+      "speaker": "Dex",
+      "line": "That ATM by the taco truck.",
+      "visual": "Dex points to an independent cash machine beside the truck.",
+      "sfx": "whoosh",
+      "label": "OUT OF NETWORK",
+      "action": "truck",
+      "characters": [
+        "Dex"
+      ]
+    },
+    {
+      "seconds": 3,
+      "speaker": "Mr. Fee",
+      "line": "My machine. Lovely doing business with you.",
+      "visual": "Mr. Fee pops up behind the machine and tips his head.",
+      "sfx": "spring",
+      "label": "ATM OWNER",
+      "action": "owner",
+      "characters": [
+        "Mr. Fee"
+      ]
+    },
+    {
+      "seconds": 3,
+      "speaker": "Dex",
+      "line": "I saw the fee and tapped yes.",
+      "visual": "Dex recalls accepting the on-screen fee notice.",
+      "sfx": "click",
+      "label": "ACCEPT FEE?",
+      "action": "accept",
+      "characters": [
+        "Dex"
+      ]
+    },
+    {
+      "seconds": 3,
+      "speaker": "Nina",
+      "line": "Free checking can still have ATM fees.",
+      "visual": "Nina separates the account label from an ATM charge.",
+      "sfx": "paper",
+      "label": "FREE CHECKING",
+      "action": "split",
+      "characters": [
+        "Nina"
+      ]
+    },
+    {
+      "seconds": 4,
+      "speaker": "Dex",
+      "line": "One fee, one bite. We're even.",
+      "visual": "Dex counts one bite. A second receipt peeks out of the laptop.",
+      "sfx": "crunch",
+      "label": "ONE BITE",
+      "action": "bite",
+      "characters": [
+        "Dex"
+      ]
+    },
+    {
+      "seconds": 4,
+      "speaker": "Nina",
+      "line": "Then who took the second bite?",
+      "visual": "Nina flips the receipt to reveal two separate charges.",
+      "sfx": "tear",
+      "label": "SECOND BITE?",
+      "action": "reveal",
+      "characters": [
+        "Nina"
+      ]
+    },
+    {
+      "seconds": 4,
+      "speaker": "Mr. Fee",
+      "line": "Your bank can charge for going outside its network, too.",
+      "visual": "The bank and ATM owner appear side by side. Mr. Fee shrinks back.",
+      "sfx": "thump",
+      "label": "YOUR BANK TOO",
+      "action": "both",
+      "characters": [
+        "Mr. Fee"
+      ]
+    },
+    {
+      "seconds": 3,
+      "speaker": "Nina",
+      "line": "Check the bank's fee schedule.",
+      "visual": "Nina points to the ATM section of a bank fee schedule.",
+      "sfx": "paper",
+      "label": "1  CHECK THE TERMS",
+      "action": "terms",
+      "characters": [
+        "Nina"
+      ]
+    },
+    {
+      "seconds": 3,
+      "speaker": "Dex",
+      "line": "I see a fee. I hit cancel.",
+      "visual": "Dex reads the ATM fee notice and cancels this withdrawal.",
+      "sfx": "click",
+      "label": "2  READ THE SCREEN",
+      "action": "cancel",
+      "characters": [
+        "Dex"
+      ]
+    },
+    {
+      "seconds": 3,
+      "speaker": "Dex",
+      "line": "Free ATM next door. Taco saved!",
+      "visual": "Dex finds a fee-free ATM on his bank's map. He celebrates with the whole taco.",
+      "sfx": "pop",
+      "label": "3  FIND A FREE ATM",
+      "action": "saved",
+      "characters": [
+        "Dex"
+      ]
+    }
+  ]
+}

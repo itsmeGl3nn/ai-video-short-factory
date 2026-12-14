@@ -1,0 +1,7 @@
+{
+  "id": "analytics",
+  "order": 9,
+  "handler": "insights.collect",
+  "task": "Only query a confirmed public video on its own channel. Keep unavailable measures null. Learn from comparable first-week samples.",
+  "output": "analytics/"
+}

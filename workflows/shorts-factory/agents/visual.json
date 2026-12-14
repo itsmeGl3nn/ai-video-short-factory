@@ -1,0 +1,7 @@
+{
+  "id": "visual",
+  "order": 4,
+  "handler": "production.validate",
+  "task": "Require validate-brief first. Map each action to Night League for sports or Pocket Drama for US lifestyle. Check accepted IDs and preserve renderer hashes. Use procedural assets only.",
+  "output": "03_visual_manifest.json"
+}

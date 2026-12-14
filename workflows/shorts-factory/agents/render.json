@@ -1,0 +1,7 @@
+{
+  "id": "render",
+  "order": 6,
+  "handler": "production.preview",
+  "task": "Check the source hashes. Use Remotion and FFmpeg for a portrait cut. Generate the portrait thumbnail and offline posting copy before QA.",
+  "output": "05_render_report.json"
+}

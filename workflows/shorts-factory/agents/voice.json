@@ -1,0 +1,7 @@
+{
+  "id": "voice",
+  "order": 5,
+  "handler": "sound.synthesize",
+  "task": "Produce local speech, word times and caption cues. Require a confirmed quote for paid speech. Reject missing word boundaries.",
+  "output": "04_audio_manifest.json"
+}

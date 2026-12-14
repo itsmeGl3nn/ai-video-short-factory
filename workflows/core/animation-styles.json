@@ -1,0 +1,230 @@
+[
+  {
+    "id": 1,
+    "name": "Traditional animation",
+    "check": "Check spacing and consistent proportions.",
+    "accepted": false
+  },
+  {
+    "id": 2,
+    "name": "2D animation",
+    "check": "Check face anchors across poses.",
+    "accepted": true
+  },
+  {
+    "id": 3,
+    "name": "3D animation",
+    "check": "Verify joint and facial deformation.",
+    "accepted": true
+  },
+  {
+    "id": 4,
+    "name": "Typography animation / Kinetic typography",
+    "check": "Check emphasis, reading time and line breaks.",
+    "accepted": true
+  },
+  {
+    "id": 5,
+    "name": "Motion graphics",
+    "check": "Verify data and visual hierarchy.",
+    "accepted": true
+  },
+  {
+    "id": 6,
+    "name": "Flipbook animation",
+    "check": "Detect skipped or reordered pages.",
+    "accepted": false
+  },
+  {
+    "id": 7,
+    "name": "Stop motion",
+    "check": "Check exposure, framing and hold length.",
+    "accepted": false
+  },
+  {
+    "id": 8,
+    "name": "Mechanical animation",
+    "check": "Verify travel limits and clearances.",
+    "accepted": false
+  },
+  {
+    "id": 9,
+    "name": "Audio animatronics & Autonomatronics",
+    "check": "Separate physical control from video. Test repeatable cue playback.",
+    "accepted": false
+  },
+  {
+    "id": 10,
+    "name": "Chuckimation",
+    "check": "Check trajectory and landing continuity.",
+    "accepted": false
+  },
+  {
+    "id": 11,
+    "name": "Puppetry animation",
+    "check": "Check grip, joints and mouth cues.",
+    "accepted": false
+  },
+  {
+    "id": 12,
+    "name": "Zoetrope animation",
+    "check": "Verify phase spacing and a seamless loop.",
+    "accepted": false
+  },
+  {
+    "id": 13,
+    "name": "Cut-out animation",
+    "check": "Check joint gaps and layer ordering.",
+    "accepted": false
+  },
+  {
+    "id": 14,
+    "name": "Sand animation",
+    "check": "Inspect trails and silhouette readability.",
+    "accepted": false
+  },
+  {
+    "id": 15,
+    "name": "Paint on glass animation",
+    "check": "Preserve brush continuity and controlled blending.",
+    "accepted": false
+  },
+  {
+    "id": 16,
+    "name": "Drawn on film animation",
+    "check": "Verify registration and legibility.",
+    "accepted": false
+  },
+  {
+    "id": 17,
+    "name": "Experimental animation",
+    "check": "Lock the random seed and approve a reference sample.",
+    "accepted": false
+  },
+  {
+    "id": 18,
+    "name": "Erasure animation",
+    "check": "Check intentional residue and reveal order.",
+    "accepted": false
+  },
+  {
+    "id": 19,
+    "name": "Pinscreen animation",
+    "check": "Check pin density, shadows and temporal shimmer.",
+    "accepted": false
+  },
+  {
+    "id": 20,
+    "name": "Whiteboard animation",
+    "check": "Match stroke order to speech.",
+    "accepted": false
+  },
+  {
+    "id": 21,
+    "name": "HUD animation",
+    "check": "Check labels and tracking at delivery size.",
+    "accepted": false
+  },
+  {
+    "id": 22,
+    "name": "360 animation",
+    "check": "For immersive output check projection, seams and player metadata.",
+    "accepted": false
+  },
+  {
+    "id": 23,
+    "name": "Plexus animation",
+    "check": "Check line density, flicker and seek stability.",
+    "accepted": false
+  },
+  {
+    "id": 24,
+    "name": "Rotoscope animation",
+    "check": "Check edges, occlusions and temporal drift.",
+    "accepted": false
+  },
+  {
+    "id": 25,
+    "name": "Clay animation",
+    "check": "Check volume consistency and contact shadows.",
+    "accepted": false
+  },
+  {
+    "id": 26,
+    "name": "Augmented reality animation",
+    "check": "Test tracking and occlusion. Interactive AR requires a device test.",
+    "accepted": false
+  },
+  {
+    "id": 27,
+    "name": "Realistic cartoon",
+    "check": "Check likeness and consistent proportions.",
+    "accepted": false
+  },
+  {
+    "id": 28,
+    "name": "Japanese classic manga",
+    "check": "Check panel order and moiré after encoding.",
+    "accepted": false
+  },
+  {
+    "id": 29,
+    "name": "Chibi style",
+    "check": "Check silhouette and facial reach.",
+    "accepted": false
+  },
+  {
+    "id": 30,
+    "name": "Minimalistic / Flat design + image",
+    "check": "Check crop, contrast and negative space.",
+    "accepted": true
+  },
+  {
+    "id": 31,
+    "name": "Tim Burton / Gothic style + image",
+    "check": "Retain subject identity and shadow detail.",
+    "accepted": false
+  },
+  {
+    "id": 32,
+    "name": "Ghibli style",
+    "check": "Check palette continuity and subtle environmental motion.",
+    "accepted": false
+  },
+  {
+    "id": 33,
+    "name": "Disney style",
+    "check": "Check clarity of emotional beats.",
+    "accepted": false
+  },
+  {
+    "id": 34,
+    "name": "Pixar style",
+    "check": "Check expression, material response and lighting.",
+    "accepted": false
+  },
+  {
+    "id": 35,
+    "name": "Anime style",
+    "check": "Check eye lines and action readability.",
+    "accepted": false
+  },
+  {
+    "id": 36,
+    "name": "Cartoon Network / Western cartoon style",
+    "check": "Check stroke consistency and pose contrast.",
+    "accepted": false
+  },
+  {
+    "id": 37,
+    "name": "Surrealism",
+    "check": "Check that the lesson remains understandable.",
+    "accepted": false
+  },
+  {
+    "id": 38,
+    "name": "Comic book / Graphic novel style",
+    "check": "Verify reading order, safe areas and final-size ink detail.",
+    "accepted": false
+  }
+]

@@ -1,0 +1,59 @@
+{
+  "title": "What If the Hoop Could Dodge?",
+  "description": "One last free throw. One very uncooperative basket.",
+  "format": "what-if",
+  "sport": "basketball",
+  "angle": "A hoop learns defense, then falls for a pump fake.",
+  "claims": [],
+  "made_for_kids": false,
+  "synthetic": true,
+  "beats": [
+    {
+      "seconds": 3,
+      "line": "What if the hoop could dodge?",
+      "action": "dodge",
+      "label": "A moving target"
+    },
+    {
+      "seconds": 4,
+      "line": "First shot. It steps to the left.",
+      "action": "miss",
+      "label": "Strike one"
+    },
+    {
+      "seconds": 4,
+      "line": "I aim left. It goes right.",
+      "action": "dodge",
+      "label": "Too slow"
+    },
+    {
+      "seconds": 3,
+      "line": "Fine. Watch the ball.",
+      "action": "close",
+      "label": "Plan B"
+    },
+    {
+      "seconds": 4,
+      "line": "I fake the shot. It jumps.",
+      "action": "fake",
+      "label": "Gotcha"
+    },
+    {
+      "seconds": 4,
+      "line": "Easy bucket. Nothing but net.",
+      "action": "score",
+      "label": "Game over?"
+    },
+    {
+      "seconds": 4,
+      "line": "Then the scoreboard dodges the point.",
+      "action": "reset",
+      "label": "Still tied"
+    }
+  ],
+  "styleIds": [
+    3,
+    4,
+    5
+  ]
+}

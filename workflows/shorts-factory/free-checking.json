@@ -1,0 +1,34 @@
+{
+  "niche": "free-checking",
+  "formats": [
+    "skit"
+  ],
+  "language": "en-US",
+  "audience_geo": [
+    "US",
+    "GB",
+    "CA",
+    "AU"
+  ],
+  "max_duration_s": 45,
+  "uploads_per_day": 2,
+  "max_cost_per_short": 0,
+  "voice": "local",
+  "voice_id": "",
+  "cast": {
+    "Dex": "Microsoft Mark",
+    "Nina": "Microsoft Zira Desktop",
+    "Mr. Fee": "Microsoft David Desktop"
+  },
+  "brand_style": "Original flat 2D sitcom, thick ink outlines and saturated colors",
+  "acceptedStyleIds": [
+    2,
+    4,
+    5
+  ],
+  "defaultStyleIds": [
+    2,
+    4,
+    5
+  ]
+}

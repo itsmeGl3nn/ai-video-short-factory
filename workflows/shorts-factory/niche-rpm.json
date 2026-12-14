@@ -1,0 +1,31 @@
+{
+  "highest_reported_niche": "Music",
+  "metric": "Median YouTube Shorts RPM in USD",
+  "by_monthly_channel_views": [
+    {"tier": "small", "monthly_views": "10K–100K", "rpm_usd": 1.48},
+    {"tier": "medium", "monthly_views": "100K–10M", "rpm_usd": 0.97}
+  ],
+  "rights": "AIR attributes the lead to additional Content ID income for music rights holders and artists with distributor agreements. Adding a song to a Short does not confer those rights.",
+  "scope": "External study of 274 channels across 13 niches. YouTube allocates Shorts ad revenue by eligible engaged views in each country. Actual channel earnings may differ.",
+  "study_updated": "2026-09-17",
+  "snapshot_date": "2026-12-13",
+  "faceless": {
+    "first_niche_to_test": "Lifestyle, using original animated stories about everyday habits",
+    "scope": "Editorial choice assuming no music rights income. The study did not isolate faceless or automated channels. The figures below are broad category benchmarks for channels with 100K to 10M monthly views.",
+    "shorts_rpm_usd": {
+      "Lifestyle": [0.16, 0.20],
+      "Gaming": [0.15, 0.17],
+      "Entertainment": [0.07, 0.12]
+    },
+    "new_series": "Pocket Drama. Use ideas --niche lifestyle for US skits, including a worker who spends an entire focus session customizing the timer.",
+    "existing_renderer": "Original fictional sports comedy with gaming jokes. A player blames every miss on lag until the opponent asks why he is playing offline. No RPM was measured for this crossover.",
+    "production_note": "Automate caption timing and rendering. Give each episode a distinct story and visual payoff, then review the cut for originality."
+  },
+  "sources": {
+    "study": "https://air.io/en/air-data-findings/what-is-youtube-shorts-rpm-in-your-niche-in-2026",
+    "comparison": "https://ytbench.com/blog/youtube-shorts-rpm",
+    "originality": "https://support.google.com/youtube/answer/1311392?hl=en",
+    "rpm_definition": "https://support.google.com/youtube/answer/9314357?hl=en",
+    "revenue_sharing": "https://support.google.com/youtube/answer/12504220?hl=en"
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "snooze": {
+    "title": "My Alarm Clock Put Me on Hold",
+    "angle": "After too many snoozes, a phone sends its owner to customer service.",
+    "description": "One more snooze before work. My phone had other plans.",
+    "beats": [
+      [3, "ring", "7:00 AM", "My alarm put me on hold."],
+      [3, "sleep", "SNOOZE", "I hit snooze once."],
+      [3, "panic", "14 TIMES", "Okay, fourteen times."],
+      [4, "call", "PLEASE HOLD", "Your wake-up call is important to us."],
+      [3, "wait", "8:59 AM", "Then came the hold music."],
+      [3, "ring", "BOSS CALLING", "Finally, my boss called."],
+      [3, "smug", "SNOOZED", "My phone snoozed him too."]
+    ]
+  },
+  "free-shipping": {
+    "title": "The Most Expensive Free Shipping",
+    "angle": "A shopper overspends to avoid shipping and the cart splits the order.",
+    "description": "All I needed was one pair of socks.",
+    "beats": [
+      [3, "panic", "$6 SHIPPING", "Six bucks to ship socks?"],
+      [3, "smug", "ADD TO CART", "I know a loophole."],
+      [4, "shop", "+ $18", "Add a waffle maker."],
+      [3, "shop", "+ $24", "And a tiny vacuum."],
+      [3, "celebrate", "FREE SHIPPING", "Boom. Saved six bucks."],
+      [3, "ring", "2 SHIPMENTS", "Wait. Two separate shipments?"],
+      [3, "panic", "SOCKS: +$6", "The socks ship separately."]
+    ]
+  },
+  "group-chat": {
+    "title": "The Group Chat That Picked a Restaurant",
+    "angle": "Everyone agrees to dinner preferences until the reservation makes it real.",
+    "description": "Friday night. Six friends. One impossibly simple question.",
+    "beats": [
+      [3, "ring", "FRIDAY • 6 PM", "Who wants tacos tonight?"],
+      [3, "chat", "ANYTHING!", "Everyone said anything works."],
+      [3, "smug", "TABLE FOR 6", "So I booked a table."],
+      [3, "chat", "NO TACOS", "Suddenly, everyone had opinions."],
+      [4, "panic", "86 MESSAGES", "We debated dinner for two hours."],
+      [3, "sleep", "CHAT MUTED", "I muted the chat."],
+      [3, "celebrate", "TABLE FOR 1", "Best tacos of my life."]
+    ]
+  },
+  "focus-mode": {
+    "title": "I Spent My Focus Hour Setting Up Focus Mode",
+    "angle": "A remote worker perfects a productivity timer until the timer ends.",
+    "description": "One hour to finish the report. The timer looks incredible.",
+    "beats": [
+      [3, "ring", "60 MIN LEFT", "One hour to finish my report."],
+      [3, "smug", "FOCUS MODE", "First, turn on focus mode."],
+      [3, "paint", "OCEAN BLUE", "Pick a calming color."],
+      [3, "paint", "DUSTY ROSE", "Maybe something warmer."],
+      [4, "wait", "72 FONTS", "Find a font that means business."],
+      [3, "celebrate", "TIME IS UP", "Perfect. My hour is up."],
+      [3, "panic", "0 WORDS", "At least the margins look great."]
+    ]
+  },
+  "free-trial": {
+    "title": "My Free Trial Remembered My Birthday",
+    "angle": "A forgotten trial is the first to remember a birthday and sends a bill.",
+    "description": "A surprise message at midnight from an old friend.",
+    "beats": [
+      [3, "ring", "12:00 AM", "Someone remembered my birthday!"],
+      [3, "smug", "1 NEW TEXT", "At midnight, on the dot."],
+      [3, "chat", "MISS YOU!", "We miss you, it said."],
+      [4, "wait", "UNKNOWN", "Who still has my number?"],
+      [3, "celebrate", "ANNIVERSARY", "Happy anniversary to us!"],
+      [3, "panic", "TRIAL ENDED", "Oh. My free trial."],
+      [3, "shop", "PAID $89", "I bought them a present."]
+    ]
+  }
+}

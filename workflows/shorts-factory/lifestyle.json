@@ -1,0 +1,23 @@
+{
+  "niche": "lifestyle",
+  "name": "Animated Lifestyle and Relatable Everyday Comedy",
+  "formats": ["skit"],
+  "language": "en-US",
+  "audience_geo": ["US"],
+  "topics": {
+    "snooze": 24,
+    "free-shipping": 22,
+    "group-chat": 20,
+    "focus-mode": 18,
+    "free-trial": 16
+  },
+  "posting_windows_pht": ["09:00"],
+  "uploads_per_day": 2,
+  "max_duration_s": 35,
+  "max_cost_per_short": 0,
+  "brand_style": "Pocket Drama / animated talking objects, warm apartments, expressive ink outlines",
+  "voice": "local",
+  "voice_id": "",
+  "acceptedStyleIds": [2, 4, 5],
+  "defaultStyleIds": [2, 4, 5]
+}

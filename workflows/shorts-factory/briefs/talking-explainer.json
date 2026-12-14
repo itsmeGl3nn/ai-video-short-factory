@@ -1,0 +1,20 @@
+{
+  "title": "How I tricked a moving hoop",
+  "description": "A Night League player explains a pump fake against a hoop that dodges.",
+  "format": "what-if",
+  "sport": "basketball",
+  "presenter": "night-league",
+  "angle": "The player demonstrates why waiting for the basket to jump works.",
+  "claims": [],
+  "made_for_kids": false,
+  "synthetic": true,
+  "styleIds": [3, 4, 5],
+  "beats": [
+    {"seconds": 3, "line": "How do you trick a hoop?", "action": "close", "label": "My trick shot"},
+    {"seconds": 4, "line": "Watch the rim dodge my shot.", "action": "dodge", "label": "It moves first"},
+    {"seconds": 4, "line": "This time, I keep the ball.", "action": "close", "label": "Hold the ball"},
+    {"seconds": 4, "line": "I fake a shot. It jumps.", "action": "fake", "label": "Pump fake"},
+    {"seconds": 4, "line": "Now I shoot while it lands.", "action": "score", "label": "My turn"},
+    {"seconds": 3, "line": "Wait. Who moved my point?", "action": "reset", "label": "Still tied?"}
+  ]
+}

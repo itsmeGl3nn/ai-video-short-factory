@@ -1,0 +1,7 @@
+{
+  "id": "shorts-orchestrator",
+  "order": 1,
+  "handler": "orchestrator.main",
+  "task": "Route each validated project through one dated run. Resume by project pointer. Stop at human review. Never delegate authorization.",
+  "output": "run.json"
+}

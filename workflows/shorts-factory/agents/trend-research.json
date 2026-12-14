@@ -1,0 +1,7 @@
+{
+  "id": "trend-research",
+  "order": 2,
+  "handler": "insights.ideas",
+  "task": "Rank regional editorial seeds with optional comparable Trends CSV or explicit online research. Record source and market. Never call a seed a verified trend.",
+  "output": "01_topic_brief.json"
+}

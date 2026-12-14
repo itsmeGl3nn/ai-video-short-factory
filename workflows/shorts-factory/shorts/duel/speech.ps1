@@ -1,0 +1,56 @@
+param([string] $Directory)
+$ErrorActionPreference = 'Stop'
+Add-Type -AssemblyName System.Speech
+# Collect on the synthesizer callbacks. A PowerShell event queue can lag behind the WAV.
+Add-Type -ReferencedAssemblies ([System.Speech.Synthesis.SpeechSynthesizer].Assembly.Location), 'System.Collections','System.Threading','System.ComponentModel.Primitives','System.ComponentModel.EventBasedAsync' -TypeDefinition @'
+using System;
+using System.Speech.Synthesis;
+using System.Speech.AudioFormat;
+using System.Collections.Generic;
+using System.Threading;
+public static class SpeechTake {
+    public class Mark { public int pos; public double t; }
+    public static Mark[] Capture(SpeechSynthesizer voice, string path, string line) {
+        var marks = new List<Mark>();
+        using (var done = new ManualResetEventSlim(false)) {
+            Exception error = null;
+            EventHandler<SpeakProgressEventArgs> word = (o,e) => {
+                lock(marks) marks.Add(new Mark {pos=e.CharacterPosition, t=e.AudioPosition.TotalSeconds});
+            };
+            EventHandler<SpeakCompletedEventArgs> end = (o,e) => {error=e.Error; done.Set();};
+            voice.SpeakProgress += word;
+            voice.SpeakCompleted += end;
+            try {
+                // Match the engine's progress clock to the PCM stream explicitly.
+                voice.SetOutputToWaveFile(path, new SpeechAudioFormatInfo(
+                    16000, AudioBitsPerSample.Sixteen, AudioChannel.Mono));
+                voice.SpeakAsync(line);
+                if (!done.Wait(30000)) throw new TimeoutException("Speech did not finish.");
+                if (error != null) throw error;
+                lock(marks) return marks.ToArray();
+            } finally {
+                voice.SpeakProgress -= word;
+                voice.SpeakCompleted -= end;
+                voice.SetOutputToNull();
+            }
+        }
+    }
+}
+'@
+$voice = New-Object System.Speech.Synthesis.SpeechSynthesizer
+try {
+    $voice.SelectVoiceByHints([System.Speech.Synthesis.VoiceGender]::NotSet,[System.Speech.Synthesis.VoiceAge]::NotSet,0,[cultureinfo]'en-US')
+    $voice.Rate = 1
+    foreach ($beat in (Get-Content -Raw -Encoding UTF8 -LiteralPath (Join-Path $Directory '02_script.json') | ConvertFrom-Json).beats) {
+        $cast = Get-Content -Raw -LiteralPath (Join-Path $Directory 'cast.json') | ConvertFrom-Json
+        $k = $cast[[int]($beat.id.Split('-')[1])-1]
+        $voice.SelectVoice(@('Microsoft Mark','Microsoft Zira Desktop','Microsoft David Desktop')[$k])
+        $voice.Rate = @(2,-1,0)[$k]
+        $file = Join-Path $Directory "assets/audio/$($beat.id)"
+        $starts = [SpeechTake]::Capture($voice,"$file.wav",$beat.line)
+        if (!$starts.Count) { throw "Missing speech timings for $($beat.id)" }
+        @{voice=$voice.Voice.Name; starts=$starts} | ConvertTo-Json -Depth 4 | Set-Content -Encoding UTF8 -LiteralPath "$file.json"
+    }
+} finally { $voice.Dispose() }
+
+

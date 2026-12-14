@@ -1,0 +1,53 @@
+{
+  "title": "That One Teammate Who Calls for Every Pass",
+  "description": "The loudest player on the pitch finally gets his wish.",
+  "format": "skit",
+  "sport": "soccer",
+  "angle": "A teammate demands the ball until it arrives.",
+  "claims": [],
+  "made_for_kids": false,
+  "synthetic": true,
+  "beats": [
+    {
+      "seconds": 3,
+      "line": "Pass it! I'm wide open!",
+      "action": "wave",
+      "label": "That one teammate"
+    },
+    {
+      "seconds": 3,
+      "line": "You sure about that?",
+      "action": "close",
+      "label": "Double checking"
+    },
+    {
+      "seconds": 4,
+      "line": "Born ready. Right here!",
+      "action": "wave",
+      "label": "Very confident"
+    },
+    {
+      "seconds": 4,
+      "line": "Okay. Here it comes.",
+      "action": "pass",
+      "label": "Perfect delivery"
+    },
+    {
+      "seconds": 3,
+      "line": "Why are you running away?",
+      "action": "run",
+      "label": "Sudden retreat"
+    },
+    {
+      "seconds": 4,
+      "line": "I meant pass me the water.",
+      "action": "water",
+      "label": "Hydration break"
+    }
+  ],
+  "styleIds": [
+    3,
+    4,
+    5
+  ]
+}

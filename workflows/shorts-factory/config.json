@@ -1,0 +1,44 @@
+{
+  "niche": "Fictional sports comedy",
+  "formats": [
+    "skit",
+    "what-if"
+  ],
+  "language": "en",
+  "audience_geo": [
+    "US",
+    "GB",
+    "CA",
+    "AU",
+    "ES"
+  ],
+  "sports": {
+    "basketball": 35,
+    "soccer": 25,
+    "american-football": 20,
+    "racing": 10,
+    "hockey": 10
+  },
+  "posting_windows_pht": [
+    "09:00",
+    "04:00",
+    "18:00"
+  ],
+  "uploads_per_day": 2,
+  "max_duration_s": 35,
+  "max_cost_per_short": 0,
+  "brand_style": "Night League / deep indigo stadium, mint and apricot kits, toy athletes",
+  "voice": "local",
+  "voice_id": "",
+  "voice_model": "eleven_multilingual_v2",
+  "acceptedStyleIds": [
+    3,
+    4,
+    5
+  ],
+  "defaultStyleIds": [
+    3,
+    4,
+    5
+  ]
+}

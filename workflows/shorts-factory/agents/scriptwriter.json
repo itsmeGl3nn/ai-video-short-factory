@@ -1,0 +1,7 @@
+{
+  "id": "scriptwriter",
+  "order": 3,
+  "handler": "writer.draft",
+  "task": "Use fictional athletes for sports. For US lifestyle, select a local original phone skit. Check the visible hook, payoff, timing, claims and supported actions. Manual scripts use the same validator.",
+  "output": "02_script.json"
+}

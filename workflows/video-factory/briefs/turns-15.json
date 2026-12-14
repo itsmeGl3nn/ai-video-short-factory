@@ -1,0 +1,82 @@
+{
+  "renderer": "hyperframes",
+  "styleIds": [
+    2,
+    4,
+    30
+  ],
+  "topic": "Reading the turns in a price chart",
+  "cta": "Your turn",
+  "length": 15,
+  "exactLength": true,
+  "scenes": [
+    {
+      "id": "hook",
+      "text": "Can you spot where the price changed direction?",
+      "title": "Spot the turn",
+      "pose": "explain",
+      "points": [
+        22,
+        59,
+        34,
+        77,
+        45,
+        90,
+        60,
+        82
+      ],
+      "pause": 0.51
+    },
+    {
+      "id": "peaks",
+      "text": "Read from left to right. Put a dot at each clear peak.",
+      "title": "Mark the peaks",
+      "pose": "point",
+      "points": [
+        22,
+        59,
+        34,
+        77,
+        45,
+        90,
+        60,
+        82
+      ],
+      "pause": 0.47
+    },
+    {
+      "id": "dips",
+      "text": "Now put a dot at the bottom of each clear dip.",
+      "title": "Find the dips",
+      "pose": "markSwings",
+      "points": [
+        22,
+        59,
+        34,
+        77,
+        45,
+        90,
+        60,
+        82
+      ],
+      "pause": 0.55
+    },
+    {
+      "id": "close",
+      "text": "Want more videos like this? Follow for more!",
+      "title": "Your turn",
+      "pose": "welcome",
+      "points": [
+        22,
+        59,
+        34,
+        77,
+        45,
+        90,
+        60,
+        82
+      ],
+      "pause": 1.91
+    }
+  ]
+}

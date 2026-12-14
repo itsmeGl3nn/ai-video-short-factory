@@ -1,0 +1,7 @@
+{
+  "id": "publisher",
+  "order": 8,
+  "handler": "delivery.publish",
+  "task": "Require a separate explicit release instruction and operator-written approval for the exact channel, schedule, plan and MP4 digest. Reconcile interrupted uploads. Never submit an unreviewed cut.",
+  "output": "07_publish_receipt.json"
+}

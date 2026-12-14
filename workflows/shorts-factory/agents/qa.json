@@ -1,0 +1,7 @@
+{
+  "id": "qa",
+  "order": 7,
+  "handler": "production.review",
+  "task": "Check duration, delivery format, audio, script, similarity, portrait thumbnail, title, description and tags. Request human review of the post, rights, claims, visual style and final cut. Never grant approval.",
+  "output": "06_qa_report.json"
+}
