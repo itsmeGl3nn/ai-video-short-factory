@@ -18,7 +18,15 @@ def job_status(job):
 @ballpark.profile()
 def main():
     cli=argparse.ArgumentParser(description=__doc__)
-    cli.add_argument('action',choices='list new status choose validate-brief outline assets preview approve render resume derive remember plan publish metrics cut-prepare cut-preview'.split())
+    actions='list new status choose validate-brief outline assets preview approve render resume derive remember plan publish metrics cut-prepare cut-preview'
+    actions+=' confirm-rules moments select-moment'
+    cli.add_argument('action',choices=actions.split())
+    cli.add_argument('--rules-hash')
+    cli.add_argument('--source')
+    cli.add_argument('--lead-frames', type=int, default=4)
+    cli.add_argument('--moment', type=int)
+    cli.add_argument('--cut')
+    cli.add_argument('--crop',choices=['left','center','right'])
     cli.add_argument('--template',choices=['sports-mystery'],help='Start a YouTube sports curiosity brief')
     cli.add_argument('job',nargs='?')
     cli.add_argument('--input',type=Path)
@@ -32,6 +40,15 @@ def main():
         return {j.name:job_status(j) for j in (ROOT/'jobs').glob('*')
                 if (j/'state.json').is_file() or (j/'hand-cut.json').is_file()}
     name=slug(a.job)
+    if a.action in ('confirm-rules','moments','select-moment'):
+        from workflows.factory import campaign, moments
+        require(not (a.target or a.explicit_release), 'Local analysis and private review only')
+        if a.action=='confirm-rules':
+            return campaign.confirm(campaign.directory(ROOT,name),a.rules_hash)
+        if a.action=='moments':
+            return moments.plan(ROOT,name,a.source,a.lead_frames)
+        require(a.cut and a.crop, 'Choose a new cut ID and crop')
+        return moments.select(ROOT,name,a.moment,a.cut,a.crop)
     if a.action in ('cut-prepare','cut-preview'):
         from workflows.factory import hand_cut
         require(not (a.target or a.angle or a.reviewer or a.explicit_release),
