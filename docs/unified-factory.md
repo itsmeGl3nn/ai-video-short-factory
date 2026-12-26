@@ -30,6 +30,38 @@ The project root is `D:\ChatGPT\AI Video Project`. All paths below start there, 
 
 [Review the finished pilot](../Final%20Output/Free%20Trial.html) and compare the master, YouTube Shorts and Facebook Reels. The creator approved the script, cast, platform edits and three local voices for private production. Each finished cut now awaits acceptance. The earlier cast review retains its original temporary soundtrack for comparison. Publishing is disabled for this pilot.
 
+## Edit one local file by hand
+
+Use a fresh ID, for example `hand-cut-01`. This private review path uses the DevDay editor's frame conventions without opening or changing a DevDay job. It requires the local English Whisper model, FFmpeg, FFprobe and Arial Bold. It has no release or final-export command.
+
+Save the decisions under `.factory/work/hand-cut-01/cuts.json`. Point `source` to a local file containing picture and speech. Use forward slashes in Windows JSON paths, or double each backslash.
+
+~~~json
+{
+  "source": "D:/Footage/clip.mp4",
+  "ranges": [
+    ["00:00:05.000", "00:00:20.000"],
+    ["00:00:32.000", "00:00:47.000"]
+  ],
+  "crop": "center"
+}
+~~~
+
+Ranges are kept in the order written. Each includes its start and excludes its end. Use seconds or `HH:MM:SS.sss`. Boundaries round to the nearest output frame at 30 fps. This example needs at least 47 seconds of source and yields 30 seconds. Short or missing inputs stop preparation. Choose `left`, `center`, `right` or a fixed horizontal fraction from 0 to 1. Vertical overflow is centered. No face tracking runs.
+
+~~~powershell
+.\scripts\video.ps1 cut-prepare hand-cut-01 --input .factory/work/hand-cut-01/cuts.json
+~~~
+
+Review `jobs/hand-cut-01/captions.json` and edit only each cue's `text`. Use plain text and keep each cue short enough for two lines. Leave IDs, frame ranges and `timeline.json` intact. The original local Whisper word times and trimmed source audio stay under `.factory/work/hand-cut-01/`.
+
+~~~powershell
+.\scripts\video.ps1 cut-preview hand-cut-01
+.\scripts\video.ps1 status hand-cut-01
+~~~
+
+Check the MP4, SRT, corrected timeline, QA and manifest under `jobs/hand-cut-01/review/<revision>/`. The 1080 × 1920 picture and AAC source audio share the same cut points. Review the first and last frame, each join, speech sync and caption placement. Stream timestamps alone cannot prove lip sync. Edit caption text and preview again to keep a new revision. For changed footage, cuts or crop, prepare a new ID. Keep both private folders out of Git.
+
 ## Create a job
 
 For the channel's YouTube sports stories use [Sports mysteries with Milo](sports-mysteries.md). The reusable template starts with `scripts/video.ps1 new <id> --template sports-mystery` and keeps the same approval checkpoints.

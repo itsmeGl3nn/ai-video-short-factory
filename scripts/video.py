@@ -8,12 +8,17 @@ from workflows.factory import pipeline as flow,release,sports_mystery,ballpark
 from workflows.core.files import save,read_json,lock
 from workflows.factory.walk_back import profiles
 
+def job_status(job):
+    if (job/'hand-cut.json').is_file():
+        return read_json(job/'hand-cut.json')
+    return flow.status(ROOT,job)
+
 @profiles()
 @sports_mystery.profile()
 @ballpark.profile()
 def main():
     cli=argparse.ArgumentParser(description=__doc__)
-    cli.add_argument('action',choices='list new status choose validate-brief outline assets preview approve render resume derive remember plan publish metrics'.split())
+    cli.add_argument('action',choices='list new status choose validate-brief outline assets preview approve render resume derive remember plan publish metrics cut-prepare cut-preview'.split())
     cli.add_argument('--template',choices=['sports-mystery'],help='Start a YouTube sports curiosity brief')
     cli.add_argument('job',nargs='?')
     cli.add_argument('--input',type=Path)
@@ -24,15 +29,26 @@ def main():
     a=cli.parse_args()
     require(not a.template or a.action=='new','Use --template with new')
     if a.action=='list':
-        return {j.name:flow.status(ROOT,j) for j in (ROOT/'jobs').glob('*') if (j/'state.json').is_file()}
+        return {j.name:job_status(j) for j in (ROOT/'jobs').glob('*')
+                if (j/'state.json').is_file() or (j/'hand-cut.json').is_file()}
     name=slug(a.job)
+    if a.action in ('cut-prepare','cut-preview'):
+        from workflows.factory import hand_cut
+        require(not (a.target or a.angle or a.reviewer or a.explicit_release),
+                'Hand cuts are private previews only')
+        if a.action=='cut-prepare':
+            require(a.input is not None, 'Provide a local edit JSON with --input')
+            return hand_cut.prepare(ROOT,name,read_json(a.input))
+        require(a.input is None, 'Edit captions.json before cut-preview')
+        return hand_cut.preview(ROOT,name)
     data=read_json(a.input) if a.input else {}
     if a.action=='new':
         if a.template:data=sports_mystery.starter(data)
         return create(ROOT,name,data)
     job=inside(ROOT,'jobs',name)
     require(job.is_dir(),'Job does not exist')
-    if a.action=='status':return flow.status(ROOT,job)
+    if a.action=='status':return job_status(job)
+    require(not (job/'hand-cut.json').exists(), 'Use cut-preview for a private hand cut')
     with lock(job):
         if a.action=='validate-brief':
             if read_json(job/'brief.json').get('choreography')==ballpark.PROFILE:
