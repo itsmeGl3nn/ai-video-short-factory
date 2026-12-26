@@ -1,0 +1,4 @@
+interface:
+  display_name: "Video Technical Qa"
+  short_description: "Verify media, captions and release integrity"
+  default_prompt: "Use $video-technical-qa to verify media, captions and release integrity."

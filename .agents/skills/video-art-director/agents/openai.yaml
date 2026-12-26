@@ -1,0 +1,4 @@
+interface:
+  display_name: "Video Art Director"
+  short_description: "Design character sheets, props and background plates"
+  default_prompt: "Use $video-art-director to design character sheets, props and background plates."

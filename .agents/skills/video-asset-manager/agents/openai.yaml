@@ -1,0 +1,4 @@
+interface:
+  display_name: "Video Asset Manager"
+  short_description: "Inventory and version reusable production assets"
+  default_prompt: "Use $video-asset-manager to inventory and version reusable production assets."

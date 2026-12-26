@@ -1,0 +1,4 @@
+interface:
+  display_name: "Video Series Manager"
+  short_description: "Maintain episode continuity and cast identities"
+  default_prompt: "Use $video-series-manager to maintain episode continuity and cast identities."

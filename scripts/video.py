@@ -1,0 +1,69 @@
+"""Unified AI Video Factory CLI. Legacy factory commands remain available."""
+import argparse,json,sys,os
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from workflows.factory.media import ROOT,key
+from workflows.factory.model import inside,create,slug,require,inventory
+from workflows.factory import pipeline as flow,release,sports_mystery,ballpark
+from workflows.core.files import save,read_json,lock
+from workflows.factory.walk_back import profiles
+
+@profiles()
+@sports_mystery.profile()
+@ballpark.profile()
+def main():
+    cli=argparse.ArgumentParser(description=__doc__)
+    cli.add_argument('action',choices='list new status choose validate-brief outline assets preview approve render resume derive remember plan publish metrics'.split())
+    cli.add_argument('--template',choices=['sports-mystery'],help='Start a YouTube sports curiosity brief')
+    cli.add_argument('job',nargs='?')
+    cli.add_argument('--input',type=Path)
+    cli.add_argument('--target',choices=['youtube_shorts','facebook_reels','master','youtube_long'])
+    cli.add_argument('--angle')
+    cli.add_argument('--reviewer')
+    cli.add_argument('--explicit-release',metavar='APPROVED_PLAN_SHA256')
+    a=cli.parse_args()
+    require(not a.template or a.action=='new','Use --template with new')
+    if a.action=='list':
+        return {j.name:flow.status(ROOT,j) for j in (ROOT/'jobs').glob('*') if (j/'state.json').is_file()}
+    name=slug(a.job)
+    data=read_json(a.input) if a.input else {}
+    if a.action=='new':
+        if a.template:data=sports_mystery.starter(data)
+        return create(ROOT,name,data)
+    job=inside(ROOT,'jobs',name)
+    require(job.is_dir(),'Job does not exist')
+    if a.action=='status':return flow.status(ROOT,job)
+    with lock(job):
+        if a.action=='validate-brief':
+            if read_json(job/'brief.json').get('choreography')==ballpark.PROFILE:
+                return ballpark.check(job)
+            return sports_mystery.check(job)
+        if a.action=='outline':return sports_mystery.outline(job)
+        if a.action=='choose':return flow.choose(job,a.angle,a.reviewer or '')
+        if a.action=='assets':
+            assets=flow.assemble(ROOT,job)[2]
+            inventory(job,assets)
+            return assets
+        if a.action=='preview':return flow.preview(ROOT,job)
+        if a.action=='approve':
+            flow.approved(ROOT,job,data)
+            return flow.status(ROOT,job)
+        if a.action=='render':return flow.produce(ROOT,job,a.target)
+        if a.action=='resume':
+            state=flow.status(ROOT,job)
+            if state['stage']=='production':return flow.produce(ROOT,job,a.target)
+            if state['stage'] in ('storyboard','rebuild_preview') and (job/'scenes.json').is_file():return flow.preview(ROOT,job)
+            return state
+        if a.action=='derive':return flow.derive(ROOT,job,data)
+        if a.action=='remember':return flow.remember(ROOT,job)
+        if a.action=='plan':return release.plan(ROOT,job,a.target,data)
+        if a.action=='publish':return release.publish(ROOT,job,a.target,a.explicit_release)
+        if a.action=='metrics':
+            require(data['source'] and data['observed_at'] and data['platform'] in read_json(job/'brief.json')['platforms'],'Provide the analytics source, time and platform')
+            path=inside(ROOT,'analytics','factory',name)
+            path.mkdir(parents=True,exist_ok=True)
+            save(path/(key(data)+'.json'),data)
+            return dict(snapshots=len(list(path.glob('*.json'))))
+if __name__=='__main__':
+    try: print(json.dumps(main(),ensure_ascii=False,indent=2))
+    except (OSError,KeyError,ValueError,RuntimeError,TypeError) as exc:sys.exit(f'Factory stopped: {exc}')

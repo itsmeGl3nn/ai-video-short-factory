@@ -1,0 +1,4 @@
+interface:
+  display_name: "Video Analytics"
+  short_description: "Interpret verified audience and retention snapshots"
+  default_prompt: "Use $video-analytics to interpret verified audience and retention snapshots."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Video Creative Reviewer"
+  short_description: "Review story clarity, continuity and engagement"
+  default_prompt: "Use $video-creative-reviewer to review story clarity, continuity and engagement."

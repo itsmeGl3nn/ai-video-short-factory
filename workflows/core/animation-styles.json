@@ -201,7 +201,7 @@
     "id": 34,
     "name": "Pixar style",
     "check": "Check expression, material response and lighting.",
-    "accepted": false
+    "accepted": true
   },
   {
     "id": 35,
@@ -226,5 +226,11 @@
     "name": "Comic book / Graphic novel style",
     "check": "Verify reading order, safe areas and final-size ink detail.",
     "accepted": false
+  },
+  {
+    "id": 39,
+    "name": "Stickman Animation",
+    "check": "Check readable silhouettes, connected joints, planted feet and landing timing.",
+    "accepted": true
   }
 ]

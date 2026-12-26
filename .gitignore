@@ -24,7 +24,10 @@ __pycache__/
 /voice-cache/
 
 # Local installs, migration records and private production settings
-/.agents/
+/.agents/*
+!/.agents/skills/
+/.agents/skills/*
+!/.agents/skills/stickman-animation/
 /AGENTS.md
 /docs/REORG_INVENTORY.csv
 /docs/FACTORY_AUDIT.md
@@ -40,3 +43,9 @@ approval.json
 *.pem
 *.key
 *.log
+
+# Unified production records stay local
+/jobs/
+/series/
+/assets/series/
+!/.agents/skills/video-*/

@@ -8,7 +8,7 @@ const dir=resolve(process.argv[2]);
 const load=name=>JSON.parse(readFileSync(join(dir,name),'utf8'));
 const beats=load('03_visual_manifest.json').beats;
 const spec=load('02_script.json');
-const inputProps={beats,words:load('assets/audio/words.json'),
+const inputProps={beats,niche:spec.niche,words:load('assets/audio/words.json'),
     ...(spec.niche==='lifestyle' ? {topic:spec.topic} : {sport:spec.sport})};
 if (load('02_script.json').presenter) inputProps.tracks=load('assets/audio/presenter.json').tracks;
 const picture=join(dir,'picture.mp4');

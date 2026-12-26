@@ -44,7 +44,21 @@ try {
     if ($Checking) {
         $cast = (Get-Content -Raw -Encoding UTF8 -LiteralPath (Join-Path $Directory 'config.json') | ConvertFrom-Json).cast
     }
-    foreach ($beat in (Get-Content -Raw -Encoding UTF8 -LiteralPath (Join-Path $Directory '02_script.json') | ConvertFrom-Json).beats) {
+    $scriptData = Get-Content -Raw -Encoding UTF8 -LiteralPath (Join-Path $Directory '02_script.json') | ConvertFrom-Json
+    if ($scriptData.niche -eq 'prime-debate') {
+        # Faster courtside commentary.
+        $voice.Rate = 2
+    }
+    foreach ($beat in $scriptData.beats) {
+        if ($scriptData.niche -eq 'football-speed') {
+            $voice.Rate = if ($beat.action -in 'cut','touch','test','vote') { 2 } else { 1 }
+            if ('header' -in $scriptData.beats.action -and $beat.action -in 'kickoff','peak','header','switch','feint','leap') {
+                $voice.Rate = 2
+            }
+            if ($scriptData.beats[0].action -eq 'ronaldo') {
+                $voice.Rate = if ($beat.action -in 'winner','cut','ask') { 1 } else { 2 }
+            }
+        }
         if ($Checking) {
             $voice.SelectVoice($cast.($beat.speaker))
             $voice.Rate = if ($beat.speaker -eq 'Mr. Fee') { 0 } else { 1 }
@@ -55,4 +69,5 @@ try {
         @{voice=$voice.Voice.Name; starts=$starts} | ConvertTo-Json -Depth 4 | Set-Content -Encoding UTF8 -LiteralPath "$file.json"
     }
 } finally { $voice.Dispose() }
+
 

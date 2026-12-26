@@ -1,5 +1,7 @@
 # Shorts contracts
 
+Stickman skits use [stickman.json](stickman.json) and the [stickman brief](briefs/stickman.json). Set `niche` to `stickman` and omit sport, topic and presenter. Both the park scene and the shared character drawing code are hashed in the visual manifest.
+
 US lifestyle projects use `niche: lifestyle` and a configured `topic` instead of sport. Their skits have no presenter. The orchestrator selects [lifestyle.json](lifestyle.json) from the brief and binds that configuration to the run. The remaining shared review, output and release requirements apply to both profiles.
 
 Use the [base format](../core/contracts-base.md), [config](config.json), [agent definitions](agents/) and [style guide](style-guide.md). The [basketball](briefs/shorts-hoop.json) and [soccer](briefs/shorts-skit.json) files are validation samples.

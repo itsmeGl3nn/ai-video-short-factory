@@ -1,0 +1,4 @@
+interface:
+  display_name: "Video Research Director"
+  short_description: "Research topics and rank five story ideas"
+  default_prompt: "Use $video-research-director to research topics and rank five story ideas."

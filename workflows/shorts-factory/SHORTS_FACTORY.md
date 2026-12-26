@@ -4,6 +4,20 @@ The [shorts-orchestrator](shorts/orchestrator.py) owns private production. Read 
 
 ## Local commands
 
+Start new sports curiosity Shorts in the unified factory with [Sports mysteries with Milo](../../docs/sports-mysteries.md). Keep these legacy commands for their original jobs.
+
+### Stickman Animation
+
+Start with the [watch skit](briefs/stickman.json) and [local settings](stickman.json). Use a fresh slug and edit `assets/projects/shorts/my-stick-story/brief.json` before validation.
+
+~~~powershell
+.\scripts\factory.ps1 new short my-stick-story --stickman
+.\tools\shorts.ps1 validate-brief my-stick-story
+.\scripts\factory.ps1 render short my-stick-story
+~~~
+
+Use the [action guide](style-guide.md#stickman-animation) for poses. Review `Final Output/shorts/my-stick-story/` privately. This template includes a single character, local narration, timed captions and a caption-free cover.
+
 ### Automatic thumbnail and post
 
 Every new `scripts/factory.ps1 render short <slug>` produces a private posting package alongside the MP4 and captions in `Final Output/shorts/<slug>/`. There is no separate generation command, network request or subscription requirement.
@@ -15,6 +29,16 @@ Every new `scripts/factory.ps1 render short <slug>` produces a private posting p
 | `post.json` | Check the exact title, description, tags, language and category used for a later delivery plan. The thumbnail hash ties the artwork to this post. |
 
 The [post generator](shorts/post.py) uses the validated brief, spoken hook and topic. QA checks the image dimensions, thumbnail hash, tags and agreement between the two copies. Review everything before release. Use a fresh slug to change a cut or its copy. Earlier completed renders keep their existing files and metadata. The thumbnail and suggested comment are local files only. The publisher does not upload the image or post a comment.
+
+### Why Messi feels faster than Ronaldo
+
+The [sourced football episode](briefs/football-speed.json) uses a stickman coach and tactical diagrams. The 54-second script distinguishes FIFA's tournament sprint measurement from qualitative observations about dribbling. Both paths on the board are illustrations. The [episode validator](shorts/football_speed.py) accepts only the supplied brief and local settings. Use `tools/shorts.ps1 validate-brief messi-ronaldo-speed` to check the project. Private review includes a timed table and source links in `script.md`.
+
+The second cut, `messi-ronaldo-pitch`, uses the same narration and claims. The [pitch storyboard](shorts/football_speed.py) opens with `kickoff`, which selects the [football animation](shorts/football-play.js). The orange and blue players are fictional. Their drills illustrate the narration. Review the specific cut and its own release plan before approval.
+
+The [drills cut](briefs/football-drills.json) adds a standing header, a slow-motion contact replay and a scoring drill. Its sources distinguish the reported contact height from the jump itself. Run `tools/shorts.ps1 validate-brief messi-ronaldo-drills` to check this separate 54-second episode. It uses the local pitch cast and voice.
+
+The `football-speed-tunnel` cut adapts the supplied number seven illustrations. Its opening action selects [the illustrated tunnel and stadium](shorts/football-tunnel.js). It keeps the drills narration and sources with different shots, player movement and contact sounds. Validate this cut with `tools/shorts.ps1 validate-brief football-speed-tunnel`. The earlier pitch and coach cuts retain their own casts.
 
 ### Free Checking · US banking skit
 
@@ -55,6 +79,12 @@ From the repository root, use an unused slug. Edit the sample before production.
 Alternatively, after research use `tools/shorts.ps1 draft <fresh-slug> --rank 1` instead of new. This sends the pitch and recent angles to the Codex CLI and can consume account usage. Review the saved brief. The orchestrator validates on every render, including when validation is skipped at the prompt. It stops at human review. Reuse the slug to resume unchanged work.
 
 The output is a private 1080×1920 review copy with captions and a thumbnail. Remotion drives the procedural Three.js arena at 30 fps. FFmpeg normalizes the picture and audio. Preserve earlier runs. Use a new slug for changed inputs. Admin commands below use the dated run ID from the project's run.json with the tools/shorts.ps1 launcher.
+
+## Prime Debate basketball episode
+
+`prime-debate` is a 25-second fictional matchup commissioned for Legends in Motion. Its local reference-based character designs, court animation and score changes are specific to this episode. The [profile](prime-debate.json) permits style 34 alongside 3, 4 and 5 for this storyboard only. Regular Night League projects keep their existing style set. See the local project research notes for the supplied references and intended audience.
+
+Use `tools/shorts.ps1 validate-brief prime-debate` followed by `scripts/factory.ps1 render short prime-debate` to verify the project. Where the bundled encoder fails on Windows, set `$env:FACTORY_BINARIES_DIR=(Resolve-Path '.factory/bin').Path` in the rendering shell to select the local FFmpeg tools. The local review includes a suggested comment asking viewers to pick the game-winning move. Review rights, synthetic disclosure, the cut and copy before any release.
 
 ## Talking presenter
 

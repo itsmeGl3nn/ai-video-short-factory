@@ -1,0 +1,122 @@
+{
+  "niche": "football-speed",
+  "format": "explainer",
+  "styleIds": [
+    2,
+    4,
+    5,
+    39
+  ],
+  "title": "Why Messi feels faster than Ronaldo",
+  "description": "Ronaldo’s sprint speed and Messi’s close control answer different questions. Which matters more in a match?\n\nSprint data from FIFA’s 2018 World Cup report\nhttps://www.fifa.com/en/articles/cristiano-ronaldo-speed-2018\n\nIllustrative drills and original animation.",
+  "angle": "Compare a straight sprint with the first step and a tight turn on the ball.",
+  "synthetic": true,
+  "made_for_kids": false,
+  "claims": [
+    {
+      "claim": "FIFA recorded Ronaldo at 34 km/h, joint fastest at the 2018 World Cup. This figure is specific to that tournament.",
+      "source": "https://www.fifa.com/en/articles/cristiano-ronaldo-speed-2018"
+    },
+    {
+      "claim": "FIFA tracked player running speeds during the tournament.",
+      "source": "https://www.skysports.com/football/news/11427011/which-world-cup-stars-have-hit-the-fastest-speeds-in-russia"
+    },
+    {
+      "claim": "Messi changes pace and direction with close control and a low center of gravity. The comparison is qualitative.",
+      "source": "https://www.theguardian.com/football/blog/2022/dec/06/messi-is-thriving-off-the-responsibility-of-creating-a-fairytale-world-cup-swansong"
+    }
+  ],
+  "beats": [
+    {
+      "seconds": 3,
+      "action": "hook",
+      "line": "Why does Messi feel faster than Ronaldo?",
+      "label": "Why Messi feels faster than Ronaldo",
+      "visual": "Split the pitch between a straight sprint arrow and a zigzag ball path."
+    },
+    {
+      "seconds": 5,
+      "action": "radar",
+      "line": "FIFA clocked Ronaldo at thirty-four kilometers per hour at the World Cup in Russia.",
+      "label": "Ronaldo 34 km/h FIFA World Cup",
+      "visual": "Fill a speed gauge. Credit FIFA World Cup tracking."
+    },
+    {
+      "seconds": 5,
+      "action": "peak",
+      "line": "That tied the tournament's fastest sprint. Figures vary by source.",
+      "label": "Joint fastest 34 km/h FIFA",
+      "visual": "Hold the peak reading while an arrow sweeps below the gauge."
+    },
+    {
+      "seconds": 4,
+      "action": "switch",
+      "line": "Now put a defender in the way. Watch what changes.",
+      "label": "Add a defender",
+      "visual": "Drop a marker onto the sprint path. The ball brakes."
+    },
+    {
+      "seconds": 5,
+      "action": "burst",
+      "line": "Messi slows down, waits for the defender to lean, then bursts past.",
+      "label": "Acceleration",
+      "visual": "Shift a defender marker. Send the ball through the opening."
+    },
+    {
+      "seconds": 4,
+      "action": "gap",
+      "line": "By the time you turn your hips, he's already past you.",
+      "label": "Too late",
+      "visual": "Replay the cut from above with a delayed recovery arrow."
+    },
+    {
+      "seconds": 4,
+      "action": "balance",
+      "line": "A low center of gravity helps Messi balance through sharp turns.",
+      "label": "Low center of gravity",
+      "visual": "Show the original coach lowering his stance over a balance line."
+    },
+    {
+      "seconds": 4,
+      "action": "cut",
+      "line": "Watch the ball. Tiny touches keep it right by his foot.",
+      "label": "Close control",
+      "visual": "Zoom into a boot nudging the ball in small steps."
+    },
+    {
+      "seconds": 4,
+      "action": "touch",
+      "line": "He can cut left, then right, without chasing a heavy touch.",
+      "label": "Left. Right. Gone.",
+      "visual": "Compare short touches with a ball rolling beyond reach."
+    },
+    {
+      "seconds": 4,
+      "action": "race",
+      "line": "On open grass, Ronaldo has the edge at full sprint.",
+      "label": "Top speed",
+      "visual": "Track a straight line down the full pitch."
+    },
+    {
+      "seconds": 4,
+      "action": "tight",
+      "line": "In a crowded box, Messi can beat you before that matters.",
+      "label": "Speed with the ball",
+      "visual": "Thread the ball through defenders inside the box."
+    },
+    {
+      "seconds": 5,
+      "action": "test",
+      "line": "Which speed matters more? Top speed, acceleration, or speed with the ball?",
+      "label": "Sprint • Start • Control",
+      "visual": "Compare a sprint, a quick start and a slalom in three lanes."
+    },
+    {
+      "seconds": 3,
+      "action": "vote",
+      "line": "Who's faster to you? Tell me why.",
+      "label": "Messi or Ronaldo?",
+      "visual": "Have the original coach shrug between two ball paths."
+    }
+  ]
+}

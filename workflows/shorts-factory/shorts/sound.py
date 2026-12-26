@@ -127,6 +127,8 @@ def synthesize(job, config, beats, confirmation=None, *, presenter=None):
             if not presenter:
                 words.append(dict(id=b["id"],word=token.group(),start_s=b["start_s"]+lo,end_s=b["start_s"]+hi))
         srt.append(f"{len(srt)+1}\n{stamp(b['start_s']+times[0])} --> {stamp(b['start_s']+times[-1])}\n{b['line']}\n")
+        if config.get("niche") in ("prime-debate","football-speed"):
+            continue
         # A short rubber impact or two-note whistle, synthesized from scratch.
         t = np.arange(RATE//4)/RATE
         if config.get("niche")=="lifestyle":
@@ -155,7 +157,20 @@ def synthesize(job, config, beats, confirmation=None, *, presenter=None):
         save(folder/"presenter.json", dict(tracks=tracks,qa=qa))
         if not qa["pass"]:
             raise ValueError(f"Presenter speech check failed. Inspect presenter.json: {qa}")
-    track += effects
+    if config.get("niche")=="football-speed":
+        from .football_speed import soundtrack
+        track += soundtrack(RATE, len(track), pitch=beats[0]["action"]=="kickoff",
+                            drills=any(b["action"]=="header" for b in beats),
+                            tunnel=beats[0]["action"]=="tunnel",
+                            ronaldo=beats[0]["action"]=="ronaldo")
+        track /= max(1, np.max(np.abs(track))/.94)
+    elif config.get("niche")=="prime-debate":
+        from .prime_audio import courtside
+        effects = courtside(RATE)
+        track += effects
+        track /= max(1, np.max(np.abs(track))/.94)
+    else:
+        track += effects
     with wave.open(str(folder/"mix.wav"),"wb") as output:
         output.setparams((1,2,RATE,0,"NONE",""))
         output.writeframes((track*32767).astype("<i2").tobytes())
@@ -163,4 +178,4 @@ def synthesize(job, config, beats, confirmation=None, *, presenter=None):
     (job/"out/captions.srt").write_text("\n".join(srt), encoding="utf-8")
     return dict(engine=config["voice"], synthetic=True, voice=timing["voice"], words=len(words),
                 provenance="OS speech engine, verify rights before release" if suffix==".wav" else "Operator ElevenLabs account, verify voice license",
-                effects="Original synthesized tones", mix=digest(folder/"mix.wav"))
+                effects="Original synthesized court effects and beat" if config.get("niche")=="prime-debate" else "Original synthesized tones", mix=digest(folder/"mix.wav"))

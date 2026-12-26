@@ -1,3 +1,7 @@
+# AI Video Factory
+
+Start new jobs with [the unified operator guide](docs/unified-factory.md) and the project skill `$video-factory`. Use `.\scripts\video.ps1 list` for local job status. The examples below still work for legacy projects.
+
 # AI Video Short Factory
 
 **What if the basketball hoop could dodge?** In the [sample script](workflows/shorts-factory/briefs/shorts-hoop.json), the hoop dodges two shots, falls for a pump fake, and finally lets the ball through. Then the scoreboard dodges the point.
@@ -37,7 +41,7 @@ With NumPy, Pillow, FFmpeg and FFprobe installed, run `python -m unittest discov
 |---|---|---|
 | Directed explainer, G-Edge, FVG or market structure, including vertical edits | [AI Video Factory](workflows/video-factory/README.md) | `Final Output/video/<slug>/` |
 | Trend-driven, automated 9:16 content | [AI Shorts Factory](workflows/shorts-factory/SHORTS_FACTORY.md) | `Final Output/shorts/<slug>/` |
-| Common tools, review and art direction | [Core contracts](workflows/core/contracts-base.md) · [38 styles](workflows/core/animation-styles.md) | [Shared assets](assets/shared/README.md) |
+| Common tools, review and art direction | [Core contracts](workflows/core/contracts-base.md) · [Animation styles](workflows/core/animation-styles.md) | [Shared assets](assets/shared/README.md) |
 
 From Windows PowerShell in the project root, use a fresh lowercase slug. Edit the generated `brief.json` before validating. The starter examples use existing local materials.
 
@@ -54,6 +58,12 @@ From Windows PowerShell in the project root, use a fresh lowercase slug. Edit th
 Both render commands stop at private files. A successful Short still requires operator review, a named destination and separate release authorization. No background job starts here.
 
 For [faceless US lifestyle comedy](workflows/shorts-factory/SHORTS_FACTORY.md#faceless-us-lifestyle-and-everyday-comedy), use `tools/shorts.ps1 ideas --niche lifestyle` and `tools/shorts.ps1 draft <slug> --niche lifestyle --rank 1`. Validate and render the Short as above. Use `tools/shorts.ps1 eligibility` for local Studio Earn progress.
+
+## Stickman Animation
+
+Use [$stickman-animation](.agents/skills/stickman-animation/SKILL.md) for round-headed characters with expressive faces, illustrated outfits and thin jointed limbs. Style 39 uses a [shared drawing routine](workflows/core/stickman.js).
+
+Start a [vertical skit](workflows/shorts-factory/SHORTS_FACTORY.md#stickman-animation) with `scripts/factory.ps1 new short my-stick-story --stickman`. For [directed lessons](workflows/video-factory/guide.md#write-the-brief), add 39 to the existing style IDs and set `"stickman": "point"` on a scene with an empty illustration panel.
 
 ## Talking Explainer
 

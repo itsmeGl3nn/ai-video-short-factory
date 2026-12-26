@@ -1,0 +1,4 @@
+interface:
+  display_name: "Video Creative Director"
+  short_description: "Develop angles, scripts and a shot-by-shot brief"
+  default_prompt: "Use $video-creative-director to develop angles, scripts and a shot-by-shot brief."

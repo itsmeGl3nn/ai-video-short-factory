@@ -1,0 +1,4 @@
+interface:
+  display_name: "Video Factory"
+  short_description: "Plan, resume or produce an AI Video Factory job"
+  default_prompt: "Use $video-factory to plan, resume or produce an AI Video Factory job."

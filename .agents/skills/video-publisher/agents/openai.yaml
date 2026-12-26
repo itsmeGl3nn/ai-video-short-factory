@@ -1,0 +1,4 @@
+interface:
+  display_name: "Video Publisher"
+  short_description: "Prepare metadata and reviewed platform releases"
+  default_prompt: "Use $video-publisher to prepare metadata and reviewed platform releases."

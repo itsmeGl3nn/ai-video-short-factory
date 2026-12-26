@@ -9,7 +9,7 @@ import re
 import tempfile
 
 from workflows.core.media import binary, probe, run
-from workflows.core import talking_explainer
+from workflows.core import stickman, talking_explainer
 from workflows.core.files import ROOT, digest, location, lock, read_json, save, verify_inputs
 from .sound import synthesize
 from . import post
@@ -17,6 +17,7 @@ from . import post
 HOME = ROOT
 CONFIG = Path(__file__).resolve().parents[1]/"config.json"
 LIFESTYLE = CONFIG.with_name("lifestyle.json")
+STICKMAN = CONFIG.with_name("stickman.json")
 CHECKING = CONFIG.with_name("free-checking.json")
 STORIES = CONFIG.with_name("lifestyle-stories.json")
 PHONE_ACTIONS = "ring sleep panic call wait smug shop celebrate chat paint".split()
@@ -45,13 +46,22 @@ def environment():
 def validate(spec, config):
     from workflows.core.catalog import validate_styles
     validate_styles(spec,config["acceptedStyleIds"])
+    if config["niche"]=="football-speed":
+        from .football_speed import validate_episode
+        return validate_episode(spec,config)
     if config["niche"]=="free-checking":
         from .checking.pipeline import validate_episode
         return validate_episode(spec,config)
     if "presenter" in spec and spec["presenter"] != "night-league":
         raise ValueError("Only the built-in night-league presenter is available.")
     lifestyle = config["niche"] == "lifestyle"
+    figure = config["niche"] == "stickman"
     fields = {"niche","topic"} if lifestyle else {"sport","presenter"}
+    if figure:
+        fields = {"niche"}
+    debate = config["niche"] == "prime-debate"
+    if debate:
+        fields = {"sport","niche"}
     if set(spec) - fields - {"title","description","format","angle","claims","made_for_kids","synthetic","beats","styleIds"}:
         raise ValueError("Use only declared fields. External media are not supported.")
     for beat in spec["beats"]:
@@ -61,7 +71,11 @@ def validate(spec, config):
         raise ValueError("Invalid voice or cost cap.")
     if not 1 <= config["uploads_per_day"] <= 100:
         raise ValueError("Choose a daily upload limit between 1 and 100.")
-    if lifestyle:
+    if figure:
+        if (spec.get("niche") != "stickman" or spec["format"] != "skit" or
+                config["voice"] != "local" or spec["styleIds"] != [2,4,39]):
+            raise ValueError("Use a stickman skit, local voice and styles 2, 4, 39.")
+    elif lifestyle:
         if (spec.get("niche") != "lifestyle" or spec.get("topic") not in config["topics"]
                 or spec["format"] != "skit" or config["audience_geo"] != ["US"]
                 or config["voice"] != "local" or spec["styleIds"] != [2,4,5]):
@@ -75,7 +89,14 @@ def validate(spec, config):
             raise ValueError(f"Review {key} length and punctuation.")
     if spec["claims"] != []:
         raise ValueError("This line is for original fiction only. Remove factual claims before rendering.")
-    allowed = PHONE_ACTIONS if lifestyle else ACTIONS[spec["sport"]].split()+["close","run"]
+    allowed = stickman.ACTIONS if figure else PHONE_ACTIONS if lifestyle else ACTIONS[spec["sport"]].split()+["close","run"]
+    if debate:
+        allowed = "faceoff checkball power hammer footwork turnaround swish matchpoint vote".split()
+        if (spec.get("niche") != "prime-debate" or spec["sport"] != "basketball"
+                or spec["styleIds"] != [3,4,5,34] or config["voice"] != "local"
+                or not spec["synthetic"] or [b["action"] for b in spec["beats"]] != allowed
+                or [b["seconds"] for b in spec["beats"]] != [3,3,3,2,3,3,2,3,3]):
+            raise ValueError("Use the 25-second Prime Debate storyboard and local narration.")
     if spec.get("sport") == "soccer" and spec["beats"] and spec["beats"][0]["action"] == "duel":
         sequence = "duel accept bleachers rev ceiling shatter memory reset flip whiff own taunt ping rematch".split()
         if (spec.get("presenter") or config["voice"] != "local" or
@@ -274,12 +295,31 @@ def preview(job, confirmation=None, retry=False):
                     artifacts = visuals(job,spec)
                 elif stage=="visual":
                     phone = spec.get("niche")=="lifestyle"
-                    scene = "lifestyle.js" if phone else "arena.js"
-                    save(job/"03_visual_manifest.json",dict(style=config["brand_style"], beats=spec["beats"],
-                         styleIds=spec["styleIds"],engine="Remotion + Canvas 2D + FFmpeg" if phone else "Remotion + Three.js + FFmpeg",
+                    speed = spec.get("niche")=="football-speed"
+                    figure = spec.get("niche")=="stickman" or speed
+                    scene = {"lifestyle":"lifestyle.js", "prime-debate":"prime.js",
+                             "football-speed":"football-speed.js",
+                             "stickman":"stickman.js"}.get(spec.get("niche"),"arena.js")
+                    sources = [scene,"render.mjs","composition.jsx"]
+                    pitch = speed and spec["beats"][0]["action"]=="kickoff"
+                    tunnel = speed and spec["beats"][0]["action"] in ("tunnel","ronaldo")
+                    if tunnel:
+                        sources.append("football-tunnel.js")
+                    if pitch:
+                        sources.append("football-play.js")
+                    if figure:
+                        sources.append(os.path.relpath(stickman.RIG,HERE).replace(os.sep,"/"))
+                    save(job/"03_visual_manifest.json",dict(style="Illustrated footballers in the tunnel and stadium" if tunnel else "Stickman football on a sunset pitch" if pitch else config["brand_style"], beats=spec["beats"],
+                         styleIds=spec["styleIds"],engine="Remotion + Canvas 2D + FFmpeg" if phone or figure else "Remotion + Three.js + FFmpeg",
                          presenter=spec.get("presenter"), timeline=digest(Path(talking_explainer.__file__)) if spec.get("presenter") else None,
-                         origin="Original animated objects and Windows fonts" if phone else "Original procedural Three.js geometry, Windows Impact and Arial fonts",
-                         renderer={f:digest(HERE/f) for f in (scene,"render.mjs","composition.jsx")}))
+                         origin="Adapted from user-supplied number seven artwork. Original supporting cast and environments. Windows Impact and Georgia." if tunnel else
+                            "Original footballers, ball and park. Windows Impact." if pitch else
+                            "Original coach, ball and tactical diagrams. Windows Impact and Arial." if speed else
+                            "Original procedural stick figure and park, Windows Impact" if figure else
+                            "Original animated objects and Windows fonts" if phone else
+                            "User-supplied photo references, procedural Three.js caricatures and Windows Impact" if scene=="prime.js" else
+                            "Original procedural Three.js geometry, Windows Impact and Arial fonts",
+                         renderer={f:digest(HERE/f) for f in sources}))
                     artifacts = [job/"03_visual_manifest.json"]
                 elif stage=="voice":
                     if spec.get("presenter") and read_json(job/"03_visual_manifest.json")["timeline"] != digest(Path(talking_explainer.__file__)):
@@ -317,6 +357,9 @@ def preview(job, confirmation=None, retry=False):
                         limited.replace(job/"out/final.mp4")
                     finish_audio(job)
                     post.generate(job,spec)
+                    if spec.get("niche")=="football-speed":
+                        from .football_speed import script_table
+                        (job/"out/script.md").write_text(script_table(spec),encoding="utf8")
                     state["sha256"] = review(job)["sha256"]
                     paths = [*job.glob("0[3456]*"),*job.glob("assets/*/*"),*job.glob("out/*")]
                     save(job/"outputs.json",{p.relative_to(job).as_posix():digest(p) for p in paths})

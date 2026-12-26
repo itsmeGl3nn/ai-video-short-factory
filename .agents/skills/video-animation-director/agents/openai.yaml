@@ -1,0 +1,4 @@
+interface:
+  display_name: "Video Animation Director"
+  short_description: "Block camera, character motion and prop interactions"
+  default_prompt: "Use $video-animation-director to block camera, character motion and prop interactions."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Video Editor"
+  short_description: "Assemble platform edits and versioned render packages"
+  default_prompt: "Use $video-editor to assemble platform edits and versioned render packages."

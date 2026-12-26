@@ -1,0 +1,15 @@
+{
+  "niche": "stickman",
+  "formats": ["skit"],
+  "language": "en-US",
+  "audience_geo": ["US"],
+  "posting_windows_pht": ["09:00"],
+  "uploads_per_day": 2,
+  "max_duration_s": 35,
+  "max_cost_per_short": 0,
+  "brand_style": "Stickman / round faces, bean-shaped hoodies, autumn park and kinetic captions",
+  "voice": "local",
+  "voice_id": "",
+  "acceptedStyleIds": [2, 4, 39],
+  "defaultStyleIds": [2, 4, 39]
+}

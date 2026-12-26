@@ -5,6 +5,18 @@ import re
 from pathlib import Path
 from string import Template
 from workflows.core.talking_explainer import captions
+from workflows.core import stickman
+
+
+def validate_illustrations(spec):
+    scenes = [s for s in spec["scenes"] if "stickman" in s]
+    if bool(scenes) != (39 in spec.get("styleIds", [])):
+        raise ValueError("Use style 39 together with at least one stickman scene.")
+    for scene in scenes:
+        if scene["stickman"] not in stickman.ACTIONS:
+            raise ValueError("Choose a stickman action from " + ", ".join(stickman.ACTIONS))
+        if any(key in scene for key in ("image", "points", "takeaway")):
+            raise ValueError("Give the stickman a separate scene from images, points or takeaways.")
 
 
 def compose(folder: Path, scenes: list, fps: int, tall: bool) -> None:
@@ -31,6 +43,7 @@ def compose(folder: Path, scenes: list, fps: int, tall: bool) -> None:
             raise ValueError("Missing word or presenter timings")
         lesson.append(dict(
             title=title, text=scene["text"], points=points, start=scene["start"],
+            stickman=scene.get("stickman"),
             end=scene["end"], words=scene["words"], sprite=sprite, focus=focus,
             groups=captions(scene["words"], 31 if tall else 50),
             marked=sorted(marked), same=points == previous,
@@ -44,6 +57,7 @@ def compose(folder: Path, scenes: list, fps: int, tall: bool) -> None:
     content = _PAGE.substitute(
         width=width, height=height, fps=fps, duration=lesson[-1]["end"],
         layout="tall" if tall else "wide", data=data,
+        rig=stickman.RIG.read_text(encoding="utf8") if any(s["stickman"] for s in lesson) else "",
         name=escape(lesson[0]["title"]),
     )
     (Path(folder) / "index.html").write_text(content, encoding="utf-8")
@@ -135,6 +149,7 @@ header{inset:56px 100px auto;height:68px;display:flex;align-items:center}
 <script>
 (() => {
   "use strict";
+  $rig
   const scenes=$data;
   const fps=$fps, total=$duration, tall=$height > $width;
   const byId=id=>document.getElementById(id);
@@ -205,6 +220,28 @@ header{inset:56px 100px auto;height:68px;display:flex;align-items:center}
     return line;
   }
   function makeChart(scene){
+    if(scene.stickman){
+      const canvas=document.createElement("canvas");
+      canvas.width=1100;canvas.height=640;
+      canvas.style.cssText="width:100%;height:100%;object-fit:contain";
+      canvas.setAttribute("aria-label",scene.title);
+      chart.replaceChildren(canvas);
+      const c=canvas.getContext("2d"), duration=scene.end-scene.start;
+      return local=>{
+        c.clearRect(0,0,1100,640);
+        c.save();
+        c.beginPath();c.roundRect(10,10,1080,620,48);c.clip();
+        c.fillStyle="#f9e7c1";c.fillRect(0,0,1100,640);
+        c.fillStyle="#89cdb1";c.fillRect(0,554,1100,86);
+        const scale=1.02+.06*local/duration;
+        const travel=stickMotion(scene.stickman,local).distance;
+        c.fillStyle="#448e7b";
+        for(let x=-(travel*scale)%140;x<1100;x+=140)c.fillRect(x,591,62,4);
+        c.translate(550,590);c.scale(scale,scale);
+        drawStickman(c,scene.stickman,local,duration);
+        c.restore();
+      };
+    }
     if(scene.picture){
       chart.replaceChildren(scene.picture);
       return local=>scene.picture.style.transform="scale("+(.97+.03*ease(local/(scene.end-scene.start)))+")";

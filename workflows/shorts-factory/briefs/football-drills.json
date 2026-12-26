@@ -1,0 +1,146 @@
+{
+  "niche": "football-speed",
+  "format": "explainer",
+  "styleIds": [
+    2,
+    4,
+    5,
+    39
+  ],
+  "title": "Why Messi feels faster than Ronaldo",
+  "description": "What matters more on a football pitch, top speed or the ability to turn with the ball? Original stickman drills show the difference.\n\nSprint data from FIFA\nhttps://www.fifa.com/en/articles/cristiano-ronaldo-speed-2018\n\nHeader height reported by Juventus\nhttps://www.juventus.com/en/news/articles/statofthegame-cr7-at-2-56m",
+  "angle": "Compare a sprint, a header and a change of direction through fictional training drills.",
+  "synthetic": true,
+  "made_for_kids": false,
+  "claims": [
+    {
+      "claim": "The Portugal–Spain match sheet for the 2018 World Cup lists Ronaldo at 33.98 km/h.",
+      "source": "https://id.scribd.com/document/383633458/Estadisticas-Por-Equipo-POR"
+    },
+    {
+      "claim": "FIFA rounds that to 34 km/h, joint fastest at that tournament. This comparison is specific to that tournament.",
+      "source": "https://www.fifa.com/en/articles/cristiano-ronaldo-speed-2018"
+    },
+    {
+      "claim": "ChyronHego TRACAB provided optical tracking at that World Cup.",
+      "source": "https://www.sportsbusinessjournal.com/Daily/Issues/2022/12/02/Technology/fifa-world-cup-qatar-new-app-performance-data/"
+    },
+    {
+      "claim": "Juventus reported a ball contact height of 2.56 m against Sampdoria in 2019. This is an estimate of the height above the grass.",
+      "source": "https://www.juventus.com/en/news/articles/statofthegame-cr7-at-2-56m"
+    },
+    {
+      "claim": "Estimates vary. A secondary account gives 2.57 m.",
+      "source": "https://en.wikipedia.org/wiki/Career_of_Cristiano_Ronaldo"
+    },
+    {
+      "claim": "At age 41 he headed the winner for Al Nassr against Al Qadsiah on December 4, 2026.",
+      "source": "https://global.ariseplay.com/amg/www.thisdaylive.com/uploads/TDLA_1205-4.pdf#page=31"
+    },
+    {
+      "claim": "Saudi Pro League player profile and current club.",
+      "source": "https://www.spl.com.sa/en/players/cristiano-ronaldo"
+    },
+    {
+      "claim": "FIFA describes Messi accelerating from a standstill, using shoulder feints, changing direction and dribbling at pace.",
+      "source": "https://www.fifatrainingcentre.com/en/fwc2022/physical-analysis/using-case-studies-to-reveal-the-reasons-why-various-tactical-roles-exert-themselves-physically-during-world-cup-matches.php"
+    },
+    {
+      "claim": "Messi's low center of gravity helps his agility. The perceived speed comparison is qualitative.",
+      "source": "https://www.theguardian.com/football/blog/2022/dec/06/messi-is-thriving-off-the-responsibility-of-creating-a-fairytale-world-cup-swansong"
+    }
+  ],
+  "beats": [
+    {
+      "seconds": 3,
+      "action": "kickoff",
+      "line": "Messi feels faster without winning the sprint.",
+      "label": "Why Messi feels faster than Ronaldo",
+      "visual": "Open on a dribbler slipping past a defender."
+    },
+    {
+      "seconds": 5,
+      "action": "radar",
+      "line": "Against Spain, Portugal's Ronaldo hit about thirty-four kilometers per hour.",
+      "label": "34 km/h • FIFA World Cup",
+      "visual": "Follow the orange coach accelerating across the pitch."
+    },
+    {
+      "seconds": 3,
+      "action": "peak",
+      "line": "That tied the fastest sprint at that World Cup.",
+      "label": "Portugal v Spain • TRACAB",
+      "visual": "Track two runners through the finish."
+    },
+    {
+      "seconds": 4,
+      "action": "leap",
+      "line": "And that explosive power? Watch this header drill.",
+      "label": "Explosive power",
+      "visual": "Demonstrate a standing header with a bend, takeoff and landing."
+    },
+    {
+      "seconds": 5,
+      "action": "header",
+      "line": "Against Sampdoria, he met the ball at a reported two point five six meters.",
+      "label": "Juventus • Reported 2.56 m",
+      "visual": "Replay the drill slowly and mark the point of contact."
+    },
+    {
+      "seconds": 4,
+      "action": "winner",
+      "line": "In his forties, he's still scoring winners for Al Nassr.",
+      "label": "Still scoring winners",
+      "visual": "Show the ball flying into the net."
+    },
+    {
+      "seconds": 4,
+      "action": "switch",
+      "line": "Now imagine you're defending Messi. You've got him covered.",
+      "label": "You've got this…",
+      "visual": "The defender squares up as the dribbler brakes."
+    },
+    {
+      "seconds": 4,
+      "action": "feint",
+      "line": "He drops a shoulder. You lean. Wrong way!",
+      "label": "Wrong way!",
+      "visual": "Defender commits to a reach and misses as the coach turns."
+    },
+    {
+      "seconds": 4,
+      "action": "gap",
+      "line": "His quick first steps take him past you before you recover.",
+      "label": "Quick first steps",
+      "visual": "Replay the burst as the defender looks back."
+    },
+    {
+      "seconds": 4,
+      "action": "balance",
+      "line": "His low center of gravity helps him balance through sharp turns.",
+      "label": "Low center of gravity",
+      "visual": "Shift weight between planted feet, keeping the knees bent."
+    },
+    {
+      "seconds": 5,
+      "action": "cut",
+      "line": "And those tiny touches? Even at speed, the ball stays right by his feet.",
+      "label": "Close control",
+      "visual": "Push in on the boots tapping the rolling ball."
+    },
+    {
+      "seconds": 5,
+      "action": "test",
+      "line": "Which matters more? Top speed, acceleration, or speed with the ball?",
+      "label": "Sprint • Start • Control",
+      "visual": "Carry the ball into the box and shoot."
+    },
+    {
+      "seconds": 4,
+      "action": "vote",
+      "line": "Who's faster to you, Messi or Ronaldo? Tell me why.",
+      "label": "Messi or Ronaldo?",
+      "visual": "Celebrate with a hop as confetti falls."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "niche": "stickman",
+  "format": "skit",
+  "styleIds": [2, 4, 39],
+  "title": "My Watch Counts the Wrong Steps",
+  "description": "A stick figure tries to get one step on the board before breakfast.",
+  "angle": "The step counter only rewards waving.",
+  "claims": [],
+  "synthetic": true,
+  "made_for_kids": false,
+  "beats": [
+    {"seconds": 3, "action": "walk", "label": "ZERO STEPS?", "line": "My watch says I barely move."},
+    {"seconds": 3, "action": "run", "label": "STILL ZERO", "line": "I sprinted around the block."},
+    {"seconds": 3, "action": "jump", "label": "ZERO", "line": "I even tried flying."},
+    {"seconds": 3, "action": "shrug", "label": "BROKEN?", "line": "Maybe the watch is broken."},
+    {"seconds": 3, "action": "wave", "label": "ONE STEP!", "line": "Then I waved at my neighbor."},
+    {"seconds": 3, "action": "think", "label": "WAIT A SEC", "line": "So it counts my hands?"},
+    {"seconds": 3, "action": "celebrate", "label": "GOAL MET", "line": "I waved my way to a marathon."}
+  ]
+}

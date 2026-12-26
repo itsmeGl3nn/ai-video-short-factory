@@ -34,18 +34,18 @@ class Boundaries(unittest.TestCase):
 
     def test_catalog(self):
         catalog = read_json(LINES/"core/animation-styles.json")
-        self.assertEqual([s["id"] for s in catalog],list(range(1,39)))
+        self.assertEqual([s["id"] for s in catalog],list(range(1,40)))
         table = (LINES/"core/animation-styles.md").read_text(encoding="utf8")
         for s in catalog:
             self.assertIn(f'| {s["id"]} | {s["name"]} |',table)
             self.assertIn(s["check"],table)
-        for ids in ([],[1],[4,4],[3.0],[True],["4"],[39]):
+        for ids in ([],[1],[4,4],[3.0],[True],["4"],[40]):
             with self.assertRaises(ValueError):
                 validate_styles({"styleIds":ids})
 
     def test_invalid_briefs_do_not_start_visual_work(self):
         with TemporaryDirectory() as tmp:
-            for field,value in [("styleIds",[30]),("styleIds",[38]),("asset","../private.mp4")]:
+            for field,value in [("styleIds",[30]),("styleIds",[38]),("styleIds",[39]),("asset","../private.mp4")]:
                 spec = read_json(production.CONFIG.parent/"briefs/shorts-hoop.json")
                 spec[field] = value
                 with self.assertRaises(ValueError):

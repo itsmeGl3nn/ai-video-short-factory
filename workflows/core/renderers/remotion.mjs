@@ -22,5 +22,6 @@ export async function render({entryPoint,id,inputProps,outputLocation,still}) {
             output:still.output,imageFormat:'png'});
     }
     await renderMedia({...settings,composition,codec:'h264',pixelFormat:'yuv420p',
+        ...(process.env.FACTORY_BINARIES_DIR ? {binariesDirectory:process.env.FACTORY_BINARIES_DIR} : {}),
         concurrency:2,outputLocation,overwrite:true,muted:true,crf:16});
 }

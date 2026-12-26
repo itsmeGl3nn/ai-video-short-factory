@@ -1,0 +1,93 @@
+[
+  {
+    "seconds": 3,
+    "action": "ronaldo",
+    "line": "Ronaldo is faster than most people realize.",
+    "label": "How fast is Ronaldo?",
+    "visual": "Number seven walks into the light, grins and spreads his arms."
+  },
+  {
+    "seconds": 5,
+    "action": "dash",
+    "line": "Against Spain, Portugal's Ronaldo reached nearly thirty-four kilometers per hour.",
+    "label": "Portugal v Spain · 34 km/h",
+    "visual": "Follow the red shirt and reveal the tracked peak speed."
+  },
+  {
+    "seconds": 4,
+    "action": "record",
+    "line": "That tied the fastest recorded sprint at that World Cup.",
+    "label": "Joint fastest · FIFA TRACAB",
+    "visual": "Freeze the stride with an optical tracking overlay."
+  },
+  {
+    "seconds": 4,
+    "action": "breakaway",
+    "line": "Give him open space, and defenders have a serious problem.",
+    "label": "Good luck catching him",
+    "visual": "A defender gives chase and falls behind on the break."
+  },
+  {
+    "seconds": 4,
+    "action": "leap",
+    "line": "But his explosive power gets even crazier in the air.",
+    "label": "Explosive power",
+    "visual": "A cross comes in and number seven rises above his marker."
+  },
+  {
+    "seconds": 5,
+    "action": "header",
+    "line": "Against Sampdoria, he headed the ball at a reported two point five six meters.",
+    "label": "Juventus · Reported 2.56 m",
+    "visual": "Slow the header and mark the height of ball contact."
+  },
+  {
+    "seconds": 5,
+    "action": "reaction",
+    "line": "That's where he met the ball. Imagine trying to defend someone who can do that.",
+    "label": "How do you defend that?",
+    "visual": "Follow the ball into the net and zoom in on the stunned defender."
+  },
+  {
+    "seconds": 4,
+    "action": "winner",
+    "line": "Even in his forties, he's still scoring for Al Nassr.",
+    "label": "Al Nassr · Still scoring",
+    "visual": "In a gold shirt, volley into the far corner and celebrate."
+  },
+  {
+    "seconds": 4,
+    "action": "switch",
+    "line": "So why does Messi sometimes feel faster on the ball?",
+    "label": "Why does Messi feel faster?",
+    "visual": "A fictional dribbler squares up to a defender."
+  },
+  {
+    "seconds": 4,
+    "action": "feint",
+    "line": "Quick acceleration, sharp turns, and a low center of gravity.",
+    "label": "Acceleration and agility",
+    "visual": "Drop a shoulder, wrong-foot the marker and dart away."
+  },
+  {
+    "seconds": 4,
+    "action": "cut",
+    "line": "Even at speed, he keeps the ball incredibly close.",
+    "label": "Close control",
+    "visual": "Zoom in on the boot contacts."
+  },
+  {
+    "seconds": 5,
+    "action": "contrast",
+    "line": "Ronaldo's terrifying in open space. Messi's dangerous in tight spaces.",
+    "label": "Sprint vs. control",
+    "visual": "Compare a sprint and close dribbling in stacked panels."
+  },
+  {
+    "seconds": 3,
+    "action": "ask",
+    "line": "So who's faster to you?",
+    "label": "Ronaldo or Messi?",
+    "visual": "Return to number seven with open arms and hold for comments."
+  }
+]

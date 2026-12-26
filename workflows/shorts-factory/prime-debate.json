@@ -1,0 +1,14 @@
+{
+  "niche": "prime-debate",
+  "formats": ["what-if"],
+  "language": "en",
+  "audience_geo": ["US","GB","CA","AU","ES"],
+  "sports": {"basketball":100},
+  "posting_windows_pht": ["09:00","04:00","18:00"],
+  "uploads_per_day": 2,
+  "max_duration_s": 25,
+  "max_cost_per_short": 0,
+  "brand_style": "Legends in Motion / Pixar-inspired stylized 3D basketball, gold and crimson",
+  "voice": "local",
+  "acceptedStyleIds": [3,4,5,34]
+}

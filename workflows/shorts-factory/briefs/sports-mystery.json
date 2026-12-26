@@ -1,0 +1,33 @@
+{
+  "choreography": "sports-mystery-v1",
+  "content_type": "sports_curiosity",
+  "platforms": ["youtube_shorts"],
+  "topic": "How did a shot that looked in come right back?",
+  "sport": "football",
+  "objective": "Make the viewer solve one sports puzzle with the stickman before the replay gives it away.",
+  "audience": "English-speaking sports fans in the US, UK, Canada and Europe",
+  "language": "en",
+  "style": "Stick Life Stories Milo, backward blue cap, lightning shirt, white face and blue sneakers. Graphic stadium lighting, one readable clue and an expressive silent reaction.",
+  "renderer": "stage",
+  "cast": {"Milo": {"color": "#3159ee", "pitch": 1.0}},
+  "total_duration_s": 32,
+  "references": [],
+  "research": "Original fictional practice session. The replay illustrates an invented shot. No real athlete, competition, statistic or rule is claimed.",
+  "angles": [
+    "He celebrated a goal, then the ball rolled back to him. A replay reveals the post trick.",
+    "He blamed the wind until he heard the same metallic sound twice."
+  ],
+  "story": [
+    ["hook", 3, "wide", "shrug", "Open on the impossible outcome. One short question."],
+    ["guess", 4, "reaction", "think", "Give the character a convincing wrong explanation."],
+    ["test", 4, "wide", "point", "Try it again. Set up a detail that contradicts the guess."],
+    ["clue", 4, "detail", "point", "Hold the clue long enough to spot on mute."],
+    ["replay", 5, "replay", "think", "Trace the exact same shot more slowly."],
+    ["reveal", 4, "detail", "point", "Explain the one detail that changed the outcome."],
+    ["proof", 4, "trace", "point", "Show the path again so the answer is visible."],
+    ["reaction", 4, "reaction", "celebrate", "Finish the character's joke and connect it to the opening."]
+  ],
+  "budget_usd": 0,
+  "publishing": false
+}
+

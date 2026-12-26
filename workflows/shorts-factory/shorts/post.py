@@ -38,12 +38,31 @@ def copy_for(spec):
         comment = ("Dex just hit “start free trial” and tossed his calendar. What could possibly go wrong? "
                    "Next up, Mr. Fee discovers auto-renewal.")
     else:
-        if niche == "lifestyle":
+        if niche == "football-speed":
+            category = "17"
+            series = "Football speed"
+            tags = ["Lionel Messi", "Cristiano Ronaldo", "football", "soccer", "dribbling", "acceleration"]
+            hashtags = ["#Messi", "#Ronaldo", "#Shorts"]
+            if first["action"] == "ronaldo":
+                hashtags = ["#CristianoRonaldo", "#FootballFacts", "#Shorts"]
+                tags = ["Cristiano Ronaldo", "football", "sprint speed", "heading", "stickman animation", "Lionel Messi"]
+        elif niche == "stickman":
+            category = "23"
+            series = "Stickman"
+            tags = ["stickman animation", "stick figure", "animated skit", "visual comedy"]
+            hashtags = ["#Stickman", "#Animation", "#Shorts"]
+        elif niche == "lifestyle":
             category = "23"
             keywords = LIFESTYLE[spec["topic"]]
             series = "Pocket Drama"
             tags = [*keywords, "everyday comedy", "relatable humor", "animated comedy", series]
             hashtags = ["#"+keywords[0].title().replace(" ",""), "#AnimatedComedy", "#Shorts"]
+        elif niche == "prime-debate":
+            category = "17"
+            series = "Legends in Motion"
+            tags = ["LeBron James","Michael Jordan","basketball","1v1","basketball animation",series]
+            hashtags = ["#LeBronJames","#MichaelJordan","#Basketball","#Shorts"]
+            comment = "Ten all. You get one possession. Who gets the ball, and what move wins it?"
         elif first["action"] in ("duel", "street01", "street02"):
             category = "17"
             series = "Honor Duels"

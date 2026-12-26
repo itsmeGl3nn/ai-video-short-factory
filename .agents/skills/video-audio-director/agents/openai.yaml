@@ -1,0 +1,4 @@
+interface:
+  display_name: "Video Audio Director"
+  short_description: "Direct voices, dialogue timing, music and effects"
+  default_prompt: "Use $video-audio-director to direct voices, dialogue timing, music and effects."

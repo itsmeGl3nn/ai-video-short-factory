@@ -6,16 +6,19 @@ from workflows.core.files import read_json, digest, save
 from . import production as p
 from .delivery import PHT
 from .agents import roles
+from . import football_speed
 
 
-def main(action, slug, confirmation=None, expected=None, *, talking=False):
+def main(action, slug, confirmation=None, expected=None, *, talking=False, stickman=False):
     contracts = roles()
-    template = "talking-explainer.json" if talking else "shorts-hoop.json"
+    template = "stickman.json" if stickman else "talking-explainer.json" if talking else "shorts-hoop.json"
     home = project("shorts", slug, action, p.CONFIG.parent/"briefs"/template)
     if not home:
         return
     spec = read_json(home/"brief.json")
-    settings = {"free-checking":p.CHECKING,"lifestyle":p.LIFESTYLE}.get(spec.get("niche"),p.CONFIG)
+    settings = {"free-checking":p.CHECKING,"lifestyle":p.LIFESTYLE,"stickman":p.STICKMAN,
+                "football-speed":football_speed.CONFIG,
+                "prime-debate":p.CONFIG.with_name("prime-debate.json")}.get(spec.get("niche"),p.CONFIG)
     config = read_json(settings)
     checks = validate_styles(spec, config["acceptedStyleIds"])
     p.validate(spec, config)
@@ -54,6 +57,8 @@ def main(action, slug, confirmation=None, expected=None, *, talking=False):
     # A completed older run must retain its original delivery manifest.
     outputs = read_json(job/"outputs.json")
     files.extend(f for f in ("publishing.md","post.json") if "out/"+f in outputs)
+    if settings == football_speed.CONFIG:
+        files.append("script.md")
     if settings == p.CHECKING:
         from .checking.pipeline import EXTRAS
         files.extend(EXTRAS)

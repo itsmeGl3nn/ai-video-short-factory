@@ -3,19 +3,19 @@ from pathlib import Path
 from workflows.core.projects import project, deliver
 from workflows.core.catalog import validate_styles
 from workflows.core.files import digest, read_json, save
-from . import personal
+from . import compose, personal
 
 def main(action, slug):
     home = project("video", slug, action, Path(__file__).parents[1]/"briefs/turns-15.json")
     if not home:
         return
     spec = read_json(home/"brief.json")
-    checks = validate_styles(spec)
+    checks = validate_styles(spec, [2,4,5,30,39])
     if spec.get("renderer") != "hyperframes":
         raise ValueError("The active explainer uses HyperFrames.")
-    validate_styles(spec, [2,4,5,30])
     if not spec.get("topic") or not spec.get("cta") or not spec.get("scenes"):
         raise ValueError("Missing topic, CTA or scenes.")
+    compose.validate_illustrations(spec)
     ids = set()
     for scene in spec["scenes"]:
         if not scene["text"].strip() or not scene["title"].strip() or not scene["id"] or scene["id"] in ids:

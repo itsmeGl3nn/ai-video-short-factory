@@ -30,7 +30,7 @@ def runtime():
     browser = Path(os.environ.get("HYPERFRAMES_BROWSER_PATH",""))
     if not browser.is_file() or av.__version__!="16.1.0":
         raise ValueError("Use tools/explainer.ps1 with the local speech and browser environment.")
-    files=[Path(__file__), Path(compose.__file__),Path(mascot.__file__),Path(mascot.talking_explainer.__file__), TOOLS/"seek-check.mjs",
+    files=[Path(__file__), Path(compose.__file__),compose.stickman.RIG,Path(mascot.__file__),Path(mascot.talking_explainer.__file__), TOOLS/"seek-check.mjs",
            CLI, LOCAL/"js/package-lock.json", LOCAL/"requirements.lock",
            ROOT/"assets/projects/video/g-edge/home/profile/brand.json", ROOT/"assets/shared/animations/gsap.min.js",
            ROOT/"assets/shared/fonts/geist-var.woff2",*(MODEL/name for name in
@@ -217,8 +217,9 @@ def render(job):
             return path
     if any((p/n).exists() for p in (job,job.parent) for n in ("youtube.json","publication.json")):
         raise ValueError("Cannot replace a delivery after publication has started.")
-    if not set(spec.get("styleIds",[2,4,30])).issubset({2,4,5,30}):
-        raise ValueError("This renderer supports styles 2, 4, 5 and 30. Plan other treatments in Video Skills.")
+    if not set(spec.get("styleIds",[2,4,30])).issubset({2,4,5,30,39}):
+        raise ValueError("This renderer supports styles 2, 4, 5, 30 and 39.")
+    compose.validate_illustrations(spec)
     if spec.get("mascot")!="G-Edge trading teacher":
         raise ValueError("Select the approved G-Edge mascot or prepare a new fit.")
     from faster_whisper import WhisperModel

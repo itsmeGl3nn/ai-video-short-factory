@@ -37,8 +37,9 @@ See [the catalog](animation-styles.json) for stable IDs. Accepted means at least
 | 31 | Tim Burton / Gothic style + image | Planning | Retain subject identity and shadow detail. |
 | 32 | Ghibli style | Planning | Check palette continuity and subtle environmental motion. |
 | 33 | Disney style | Planning | Check clarity of emotional beats. |
-| 34 | Pixar style | Planning | Check expression, material response and lighting. |
+| 34 | Pixar style | Accepted (Prime Debate) | Check expression, material response and lighting. |
 | 35 | Anime style | Planning | Check eye lines and action readability. |
 | 36 | Cartoon Network / Western cartoon style | Planning | Check stroke consistency and pose contrast. |
 | 37 | Surrealism | Planning | Check that the lesson remains understandable. |
 | 38 | Comic book / Graphic novel style | Planning | Verify reading order, safe areas and final-size ink detail. |
+| 39 | Stickman Animation | Accepted | Check readable silhouettes, connected joints, planted feet and landing timing. |
