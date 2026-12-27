@@ -9,7 +9,14 @@ $env:HYPERFRAMES_NO_AUTO_INSTALL = '1'
 $env:HYPERFRAMES_NO_UPDATE_CHECK = '1'
 $env:HYPERFRAMES_NO_TELEMETRY = '1'
 $env:HYPERFRAMES_CACHE_DIR = Join-Path $factoryRoot 'cache'
-$env:HYPERFRAMES_BROWSER_PATH = "$env:USERPROFILE\.cache\hyperframes\chrome\chrome-headless-shell\win64-152.0.7977.30\chrome-headless-shell-win64\chrome-headless-shell.exe"
+if (-not $env:HYPERFRAMES_BROWSER_PATH) {
+    $chromeHome = if ($env:HYPERFRAMES_CHROME_HOME) { $env:HYPERFRAMES_CHROME_HOME } else {
+        Join-Path $HOME '.cache/hyperframes/chrome/chrome-headless-shell'
+    }
+    $shell = Get-ChildItem -Path (Join-Path $chromeHome '*/*/chrome-headless-shell.exe') -File -ErrorAction SilentlyContinue |
+        Sort-Object -Property LastWriteTimeUtc -Descending | Select-Object -First 1
+    if ($shell) { $env:HYPERFRAMES_BROWSER_PATH = $shell.FullName }
+}
 $env:HYPERFRAMES_CLI = "$factoryRoot\js\node_modules\hyperframes\bin\hyperframes.mjs"
 $env:FFMPEG = "$factoryRoot\bin\ffmpeg.exe"
 $env:FFPROBE = "$factoryRoot\bin\ffprobe.exe"

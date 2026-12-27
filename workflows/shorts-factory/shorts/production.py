@@ -9,6 +9,7 @@ import re
 import tempfile
 
 from workflows.core.media import binary, probe, run
+from workflows.core.runtime_paths import browser_path
 from workflows.core import stickman, talking_explainer
 from workflows.core.files import ROOT, digest, location, lock, read_json, save, verify_inputs
 from .sound import synthesize
@@ -39,8 +40,9 @@ def environment():
     for tool in ("ffmpeg","ffprobe"):
         local = ROOT/".factory/bin"/(tool+".exe")
         os.environ.setdefault(tool.upper(),str(local) if local.exists() else binary(tool))
-    browser = Path.home()/".cache/hyperframes/chrome/chrome-headless-shell/win64-152.0.7977.30/chrome-headless-shell-win64/chrome-headless-shell.exe"
-    os.environ.setdefault("HYPERFRAMES_BROWSER_PATH",str(browser))
+    browser = browser_path()
+    if browser:
+        os.environ.setdefault("HYPERFRAMES_BROWSER_PATH",browser)
 
 
 def validate(spec, config):

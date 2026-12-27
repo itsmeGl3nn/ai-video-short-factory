@@ -1,10 +1,6 @@
 """Common offline FFmpeg, stream and timestamp helpers."""
-import os, subprocess, json, shutil, re
-from .files import ROOT
-
-def binary(name):
-    local = ROOT/".factory/bin"/(name+".exe")
-    return os.environ.get(name.upper()) or (str(local) if local.is_file() else shutil.which(name) or name)
+import subprocess, json, re
+from .runtime_paths import binary
 
 
 def run(args):

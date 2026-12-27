@@ -4,6 +4,7 @@ import hashlib, json, os, re, shutil, subprocess, wave
 import numpy as np
 from .studio import frame
 from workflows.core.files import digest, save, read_json
+from workflows.core.runtime_paths import binary
 
 ROOT=Path(__file__).resolve().parents[2]
 TOOLS=Path(os.environ.get('FACTORY_TOOLS',ROOT))
@@ -16,8 +17,7 @@ def run(*cmd):
     return subprocess.run(cmd,stdout=subprocess.PIPE,check=True).stdout
 
 def tool(name):
-    f=TOOLS/'.factory/bin'/f'{name}.exe'
-    return str(f if f.is_file() else shutil.which(name) or name)
+    return binary(name)
 
 def audio(job,b,scenes):
     """Synthesize all missing lines in one process, retaining the word boundaries."""

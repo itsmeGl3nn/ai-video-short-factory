@@ -36,7 +36,7 @@ def intake(folder, url):
     return receipt
 
 
-def evidence(root, name, cut):
+def evidence(root, name, cut, look_revision=None):
     """Recheck the sealed preview and its linkage to a specific confirmed selection."""
     folder = campaign.directory(root, name)
     rules, sha = campaign.confirmed(folder)
@@ -59,6 +59,14 @@ def evidence(root, name, cut):
     captions = read_json(inside(job,"captions.json"))
     require(key(timeline) == rev and timeline == dict(base,captions=captions)
             and timeline["source_sha256"] == source_sha, "Stale cut or captions")
+    if look_revision:
+        shared_hash=digest(package/"timeline.json")
+        package=inside(job,"review",slug(look_revision))
+        pipeline.verify(package,look_revision)
+        look=read_json(inside(package,"look.json"))
+        require(look["timeline_sha256"]==shared_hash
+                and read_json(inside(package,"qa.json"))["timeline_sha256"]==shared_hash,
+                "Styled preview has a different timeline")
     video = inside(package,"video.mp4")
     qa = read_json(inside(package,"qa.json"))
     require(qa["decoded"] is True and qa["source_sha256"] == source_sha, "Preview QA missing")
@@ -172,7 +180,7 @@ def append_log(folder, result, record):
 def check(root, name, cut, platform, request, log=False):
     require(platform and cut, "Choose a platform and a cut")
     folder = campaign.directory(root,name)
-    rules, facts = evidence(root,name,cut)
+    rules, facts = evidence(root,name,cut,request.get("look_revision"))
     result = evaluate(rules,facts,platform,request.get("review",{}))
     if not log:
         return result

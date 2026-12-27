@@ -8,7 +8,7 @@ import wave
 
 import numpy as np
 
-from .files import ROOT
+from .runtime_paths import font_path, model_path, resources
 from .hand_cut import FPS, RATE
 from .media import binary, run
 
@@ -53,8 +53,8 @@ def trim_audio(source, t, wav):
 
 def transcribe(wav, timeline):
     """Use the installed English model only, with independent word times per shot."""
-    home = ROOT/".factory"
-    model_dir = home/"models/faster-whisper-base.en"
+    home = resources()
+    model_dir = model_path()
     if not (model_dir/"model.bin").is_file():
         raise ValueError("Missing local faster-whisper-base.en model")
     os.environ.update(HF_HUB_OFFLINE="1", HF_HUB_DISABLE_TELEMETRY="1")
@@ -85,7 +85,7 @@ def transcribe(wav, timeline):
 def subtitle_track(rows, path):
     """Use absolute pixel sizing and a two-line safe area on the 1080x1920 canvas."""
     from PIL import ImageFont
-    font = ImageFont.truetype(str(Path(os.environ.get("WINDIR", "C:/Windows"))/"Fonts/arialbd.ttf"), 66)
+    font = ImageFont.truetype(str(font_path()), 66)
     track = [
         "[Script Info]", "ScriptType: v4.00+", "PlayResX: 1080", "PlayResY: 1920",
         "ScaledBorderAndShadow: yes", "WrapStyle: 2", "[V4+ Styles]",

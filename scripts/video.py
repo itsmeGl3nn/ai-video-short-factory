@@ -2,6 +2,11 @@
 import argparse,json,sys,os
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+if __name__ == '__main__' and sys.argv[1:] == ['health']:
+    from workflows.core.runtime_paths import health
+    report=health()
+    print(json.dumps(report,indent=2))
+    sys.exit(0 if report['ok'] else 1)
 from workflows.factory.media import ROOT,key
 from workflows.factory.model import inside,create,slug,require,inventory
 from workflows.factory import pipeline as flow,release,sports_mystery,ballpark
@@ -21,6 +26,8 @@ def main():
     actions='list new status choose validate-brief outline assets preview approve render resume derive remember plan publish metrics cut-prepare cut-preview'
     actions+=' confirm-rules moments select-moment'
     actions+=' link-intake clip-check clip-log'
+    actions+=' look-setup look-check look-preview'
+    cli.add_argument('--look',choices=['captions-cut','words-behind-person','live-edit-five-cursors'])
     cli.add_argument('action',choices=actions.split())
     cli.add_argument('--rules-hash')
     cli.add_argument('--source')
@@ -41,6 +48,16 @@ def main():
         return {j.name:job_status(j) for j in (ROOT/'jobs').glob('*')
                 if (j/'state.json').is_file() or (j/'hand-cut.json').is_file()}
     name=slug(a.job)
+    if a.action in ('look-setup','look-check','look-preview'):
+        from workflows.factory import looks
+        require(not (a.target or a.explicit_release), 'Named looks are private only')
+        if a.action=='look-preview':
+            return looks.preview(ROOT,name,a.look)
+        require(a.input, 'Supply --input with face anchors or independent evaluation labels')
+        data=read_json(a.input)
+        if a.action=='look-setup':
+            return looks.setup(ROOT,name,data)
+        return looks.inspect_looks(ROOT,name,data)
     if a.action in ('link-intake','clip-check','clip-log'):
         from workflows.factory import campaign, clipping
         require(not a.explicit_release, 'Campaign checks are private only')

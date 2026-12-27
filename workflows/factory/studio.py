@@ -3,6 +3,7 @@ from functools import lru_cache
 from math import sin, cos, pi
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont, ImageOps
+from workflows.core.runtime_paths import font_path
 
 INK='#142339'
 CREAM='#FFF6DA'
@@ -14,7 +15,7 @@ WHITE='#FFFDF6'
 
 @lru_cache(160)
 def font(size,heavy=True):
-    return ImageFont.truetype('C:/Windows/Fonts/'+('arialbd.ttf' if heavy else 'arial.ttf'),size)
+    return ImageFont.truetype(str(font_path(heavy)),size)
 
 class Stage:
     def __init__(self,scale=1):
