@@ -20,6 +20,7 @@ def main():
     cli=argparse.ArgumentParser(description=__doc__)
     actions='list new status choose validate-brief outline assets preview approve render resume derive remember plan publish metrics cut-prepare cut-preview'
     actions+=' confirm-rules moments select-moment'
+    actions+=' link-intake clip-check clip-log'
     cli.add_argument('action',choices=actions.split())
     cli.add_argument('--rules-hash')
     cli.add_argument('--source')
@@ -40,6 +41,13 @@ def main():
         return {j.name:job_status(j) for j in (ROOT/'jobs').glob('*')
                 if (j/'state.json').is_file() or (j/'hand-cut.json').is_file()}
     name=slug(a.job)
+    if a.action in ('link-intake','clip-check','clip-log'):
+        from workflows.factory import campaign, clipping
+        require(not a.explicit_release, 'Campaign checks are private only')
+        if a.action=='link-intake':
+            return clipping.intake(campaign.directory(ROOT,name),a.source)
+        request=read_json(a.input) if a.input else {}
+        return clipping.check(ROOT,name,a.cut,a.target,request,log=a.action=='clip-log')
     if a.action in ('confirm-rules','moments','select-moment'):
         from workflows.factory import campaign, moments
         require(not (a.target or a.explicit_release), 'Local analysis and private review only')
